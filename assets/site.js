@@ -55,6 +55,7 @@ const I = {
   lang: '<path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-3 7-6 9M13 21l4-10 4 10M14.5 18h5"/>',
   photo: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>',
   mega: '<path d="M3 11v2a1 1 0 0 0 1 1h3l6 5V5L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   ast: '<path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/>',
   refresh: '<path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8M21 3v6h-6M3 21v-6h6"/>'
 };
@@ -63,7 +64,8 @@ const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 /* =====================================================================
    SHARED CHROME: sky canvas, loader, tiles, cursor, nav, menu, footer
    ===================================================================== */
-const LINKS = [['./', 'Home', 'home'], ['work', 'Our Work', 'work'], ['build', 'Websites & Apps', 'build'], ['ai', 'AI', 'ai'], ['whatsapp', 'WhatsApp Bots', 'whatsapp'], ['growth', 'Google Growth', 'growth'], ['contact', 'Contact', 'contact'], ['locations', 'Locations', 'locations'], ['blog', 'Blog', 'blog']];
+/* [href, menu label, page key, short label for the desktop bar (only those with one show there)] */
+const LINKS = [['./', 'Home', 'home', 'Home'], ['work', 'Our Work', 'work', 'Work'], ['build', 'Websites & Apps', 'build', 'Websites'], ['ai', 'AI', 'ai', 'AI'], ['voice', 'Voice Agents', 'voice', 'Voice'], ['whatsapp', 'WhatsApp Bots', 'whatsapp', 'WhatsApp'], ['growth', 'Google Growth', 'growth', 'Growth'], ['analytics', 'Analytics & Tracking', 'analytics'], ['stack', 'Tech Stack', 'stack'], ['contact', 'Contact', 'contact'], ['locations', 'Locations', 'locations'], ['blog', 'Blog', 'blog']];
 const waHref = txt => { const d = CONFIG.whatsapp.replace(/\D/g, ''); return `https://wa.me/${d.length > 7 ? d : ''}?text=${encodeURIComponent(txt || 'Hi Ivia Studio, I want to talk about a project.')}`; };
 let seen = false; try { seen = sessionStorage.getItem('ivst_seen') === '1'; sessionStorage.setItem('ivst_seen', '1'); } catch (e) {}
 const useLoader = page === 'home' && !seen && !reduce;
@@ -75,8 +77,9 @@ ${useLoader ? '<div id="loader" aria-hidden="true"><div class="lc"><img src="ass
 <div id="cur" aria-hidden="true"></div><div id="ring" aria-hidden="true"><span></span></div><div id="prog" aria-hidden="true"></div>
 <header class="nav">
   <a class="logo" href="./" aria-label="Ivia Studio home" data-label="ivia studio">${LOGO}</a>
-  <nav aria-label="Main"><ul>${LINKS.slice(1, 6).map(([h, t, k]) => `<li><a href="${h}" class="${k === page ? 'on' : ''}">${t}</a></li>`).join('')}<li><a class="sister" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><i class="sd" aria-hidden="true"></i>Marketing<b aria-hidden="true">&#8599;</b></a></li></ul></nav>
+  <nav aria-label="Main"><ul>${LINKS.filter(l => l[3]).map(([h, t, k, s]) => `<li><a href="${h}" class="${k === page ? 'on' : ''}">${s}</a></li>`).join('')}<li><a class="sister" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><i class="sd" aria-hidden="true"></i>Marketing<b aria-hidden="true">&#8599;</b></a></li></ul></nav>
   <div class="nav-r"><a class="nav-cta" href="contact">Start a project</a>
+  ${page === 'home' ? '' : '<a class="home-m" href="./" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>'}
   <a class="sister-m" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><i class="sd" aria-hidden="true"></i>Marketing</a>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span class="mlbl">Menu</span><span class="bars"><b></b><b></b></span></button></div>
 </header>
@@ -85,9 +88,9 @@ ${useLoader ? '<div id="loader" aria-hidden="true"><div class="lc"><img src="ass
 const foot = $('footer');
 if (foot) foot.innerHTML = `<div class="wrap">
 <div class="fcols"><div><a class="logo" href="./">${LOGO}</a>
-<p class="muted" style="margin-top:18px;max-width:36ch">100+ websites and apps built from scratch, AI that works for you, WhatsApp bots that answer for you, and Google visibility that brings customers in.</p></div>
-<div><h4>Build</h4><a href="work">Our Work</a><a href="build">Websites & Apps</a><a href="build#stores">Shopify & WooCommerce</a><a href="build#scope">Hosting & Domain</a></div>
-<div><h4>Automate & Grow</h4><a href="ai">AI Integrations</a><a href="whatsapp">WhatsApp Bots</a><a href="growth">Google Business & Ads</a><a href="https://www.iviasolutions.in/" target="_blank" rel="noopener">Marketing &#8599;</a></div>
+<p class="muted" style="margin-top:18px;max-width:36ch">100+ websites and apps built from scratch, AI and voice agents that work for you, WhatsApp bots that answer for you, and Google visibility that brings customers in.</p></div>
+<div><h4>Build</h4><a href="work">Our Work</a><a href="build">Websites & Apps</a><a href="build#stores">Shopify & WooCommerce</a><a href="build#scope">Hosting & Domain</a><a href="stack">Tech Stack</a></div>
+<div><h4>Automate & Grow</h4><a href="ai">AI Integrations</a><a href="voice">AI Voice Agents</a><a href="whatsapp">WhatsApp Bots</a><a href="analytics">Analytics & Tracking</a><a href="growth">Google Business & Ads</a><a href="https://www.iviasolutions.in/" target="_blank" rel="noopener">Marketing &#8599;</a></div>
 <div><h4>Talk to us</h4><a href="contact">Project form</a><a href="blog">Blog</a><a href="locations">Locations</a><a href="${waHref()}" target="_blank" rel="noopener">WhatsApp ↗</a><span class="muted" style="display:block;padding:5px 0">${esc(CONFIG.email)}</span></div></div>
 <div class="floc"><span>We build websites for</span> <a href="website-development-mumbai">Mumbai</a> · <a href="website-development-delhi">Delhi NCR</a> · <a href="website-development-bangalore">Bengaluru</a> · <a href="website-development-pune">Pune</a> · <a href="website-development-hyderabad">Hyderabad</a> · <a href="website-development-chennai">Chennai</a> · <a href="website-development-kolkata">Kolkata</a> · <a href="website-development-ahmedabad">Ahmedabad</a> · <a href="website-development-jaipur">Jaipur</a> · <a href="website-development-chandigarh">Chandigarh</a> · <a href="website-development-usa">USA</a> · <a href="website-development-uk">UK</a> · <a href="website-development-uae">UAE</a> · <a href="website-development-australia">Australia</a> · <a href="website-development-canada">Canada</a> · <a href="website-development-singapore">Singapore</a></div>
 <div class="bigword" aria-hidden="true">${'ivia studio'.split('').map((c, i) => `<span${i > 4 ? ' class="grad"' : ''}>${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</div>
@@ -193,7 +196,7 @@ const WORK = [
   { n: 'Showroom', c: '3D showroom · Shopify', k: 'shop', img: MS('hf_20261114_015033_70380c67-4a70-464a-9b20-c3e15c39bdee') }
 ];
 function mockHTML(w, eager) {
-  return `<img class="shot" src="${w.img}" alt="${esc(w.n)}, ${esc(w.c)}" decoding="async">`;
+  return `<img class="shot" src="${w.img}" alt="${esc(w.n)}, ${esc(w.c)}" width="960" height="536"${eager ? '' : ' loading="lazy"'} decoding="async">`;
 }
 function initWork() {
   /* 3D ring on the home page */
@@ -516,7 +519,7 @@ function initProgress() {
     }
     for (const el of progEls) {
       const r = el.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) continue;
-      const p = el.dataset.progress === 'pin' ? -r.top / Math.max(1, r.height - vh) : (vh - r.top) / (r.height + vh * .6);
+      const p = el.dataset.progress === 'pin' && innerWidth > 900 ? -r.top / Math.max(1, r.height - vh) : (vh - r.top) / (r.height + vh * .6);
       el.style.setProperty('--p', clamp(p, 0, 1).toFixed(4));
     }
     if (hs && innerWidth > 900) { const r = hs.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1); track.style.transform = `translate3d(${-p * (track.scrollWidth - innerWidth)}px,0,0)`; hs.style.setProperty('--p', p.toFixed(4)); }
@@ -544,7 +547,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* smooth scroll */
 let lenis = null;
-if (typeof Lenis !== 'undefined' && !reduce) {
+if (typeof Lenis !== 'undefined' && !reduce && !lite) {
   lenis = new Lenis({ lerp: .085 });
   lenis.on('scroll', e => { ScrollTrigger.update(); scrollVel = e.velocity * 60; });
   gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
@@ -570,7 +573,9 @@ document.addEventListener('click', e => {
 const crtEls = (nav) => ['main', 'footer', nav ? '.nav' : ''].filter(Boolean).map(q => $(q)).filter(Boolean);
 const crtOrigin = el => gsap.set(el, { transformOrigin: `50% ${innerHeight / 2 - el.getBoundingClientRect().top}px` });
 function crtOff(go) {
-  const els = crtEls(true); els.forEach(crtOrigin); lenis && lenis.stop();
+  lenis && lenis.stop();
+  if (lite) { gsap.timeline({ onComplete: go }).set(tiles, { visibility: 'visible', opacity: 1 }).fromTo(tileEls, { scaleX: 0, scaleY: 1, opacity: 1 }, { scaleX: 1, duration: .3, ease: 'expo.out' }); return; }
+  const els = crtEls(true); els.forEach(crtOrigin);
   gsap.timeline({ onComplete: go })
     .set(tiles, { visibility: 'visible', opacity: 0 })
     .to(els, { scaleY: .004, scaleX: 1.04, filter: 'brightness(5) saturate(0)', duration: .42, ease: 'power4.in' })
@@ -592,7 +597,7 @@ if (!touch) {
     gsap.to(cur, { scale: t ? 0 : h ? .5 : 1, duration: .3 });
   });
 }
-addEventListener('pointerdown', e => {
+if (!lite) addEventListener('pointerdown', e => {
   if (e.target.closest('input,select,textarea,.ring-stage')) return;
   const cols = ['#ffd9a6', '#a9b8ff', '#f3f1ec', '#4f6bff'];
   for (let i = 0; i < 12; i++) {
@@ -607,7 +612,7 @@ const ovLinks = $$('a.big', ov); let menuOpen = false;
 function openMenu() {
   menuOpen = true; menuBtn.classList.add('open'); menuBtn.setAttribute('aria-expanded', 'true'); ov.setAttribute('aria-hidden', 'false'); lenis && lenis.stop();
   gsap.to(ov, { clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'expo.inOut' });
-  gsap.fromTo(ovLinks, { yPercent: 110, filter: 'blur(8px)' }, { yPercent: 0, filter: 'blur(0px)', stagger: .06, duration: 1, delay: .3, ease: 'expo.out' });
+  gsap.fromTo(ovLinks, { yPercent: 110 }, { yPercent: 0, stagger: .06, duration: 1, delay: .3, ease: 'expo.out' });
   gsap.fromTo('.ov-foot', { opacity: 0, y: 20 }, { opacity: 1, y: 0, delay: .7 });
   scramble($('.mlbl', menuBtn), 'Close');
 }
@@ -658,7 +663,8 @@ const heroIn = () => gsap.timeline()
   .add(reveal(heroWords, { stagger: .08 }))
   .to('.nav', { opacity: 1, y: 0, duration: .8, ease: 'expo.out' }, 0)
   .to(heroBits, { opacity: 1, y: 0, stagger: .08, duration: .9, ease: 'power3.out' }, .35);
-const tilesOut = () => { const els = crtEls(); els.forEach(crtOrigin); return gsap.timeline()
+const tilesOut = () => { if (lite) return gsap.timeline().set(tiles, { visibility: 'visible', opacity: 1 }).fromTo(tileEls, { scaleX: 1, scaleY: 1, opacity: 1 }, { scaleX: 0, duration: .4, ease: 'expo.inOut' }).set(tiles, { visibility: 'hidden' });
+  const els = crtEls(); els.forEach(crtOrigin); return gsap.timeline()
   .set(tiles, { visibility: 'visible', opacity: 1 }).set(els, { scaleY: .004, filter: 'brightness(5) saturate(0)' })
   .fromTo(tileEls, { scaleX: 0, scaleY: 1, opacity: 1 }, { scaleX: 1, duration: .38, ease: 'expo.out' })
   .to(tileEls, { scaleY: 60, opacity: 0, duration: .35, ease: 'power2.in' })
@@ -719,6 +725,7 @@ if ($('.svc-chips') && !reduce) intro.from('.svc-chips li', { y: 18, opacity: 0,
 /* ---- fx: every product visual switches on as it scrolls in ---- */
 $$('.panel .vis, .term, .stack-vis, .wgrid .wcard, .phone, .browser, .chat, .demo, .mapcard, .serp, .bmock, .embed').forEach(el => {
   if (reduce || el.closest('.hero,.skyhero,.ring')) return;
+  if (lite) { gsap.from(el, { opacity: 0, y: 30, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }); return; }
   gsap.fromTo(el, { clipPath: 'inset(49.5% 0% 49.5% 0%)', filter: 'brightness(4) saturate(0)' },
     { clipPath: 'inset(0% 0% 0% 0%)', filter: 'brightness(1) saturate(1)', duration: 1.15, ease: 'expo.inOut', clearProps: 'clipPath,filter',
       scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
@@ -749,7 +756,7 @@ $$('.bubbles').forEach(bx => {
 /* ---- fx: stats flicker on like a scoreboard ---- */
 $$('.stat b').forEach(b => { if (!reduce) gsap.fromTo(b, { opacity: 0, filter: 'blur(10px) brightness(3)' }, { opacity: 1, filter: 'blur(0px) brightness(1)', duration: 1, ease: 'steps(6)', clearProps: 'filter', scrollTrigger: { trigger: b, start: 'top 90%', once: true } }); });
 /* ---- fx: CTA headline pulls in from huge as you arrive ---- */
-$$('.cta .display').forEach(h => { if (!reduce) gsap.fromTo(h, { scale: 1.35, letterSpacing: '.04em' }, { scale: 1, letterSpacing: '-.03em', ease: 'none', scrollTrigger: { trigger: h, start: 'top bottom', end: 'center 55%', scrub: 1 } }); });
+$$('.cta .display').forEach(h => { if (!reduce) gsap.fromTo(h, { scale: 1.35, letterSpacing: '.04em' }, { scale: 1, letterSpacing: '-.015em', ease: 'none', scrollTrigger: { trigger: h, start: 'top bottom', end: 'center 55%', scrub: 1 } }); });
 
 /* ---- fx8: example sites come alive on hover and open in a viewer ---- */
 {
@@ -757,10 +764,18 @@ $$('.cta .display').forEach(h => { if (!reduce) gsap.fromTo(h, { scale: 1.35, le
   const hasG = typeof gsap !== 'undefined' && !reduce;
   const capOf = f => { const it = f.closest('.witem, figure'); const b = it && $('.wcap b, figcaption b', it), s = it && $('.wcap span, figcaption span', it);
     return { n: b ? b.textContent : '', c: s ? s.textContent : '', k: it && it.dataset.k ? it.dataset.k : (f.closest('.store-shots') ? 'shop' : '') }; };
+  let fxN = 0;
+  // run the fake cursor/toast only while the frame is on screen
+  const fxIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)), { threshold: .35 }) : null;
   $$(FR).forEach(f => {
     const d = capOf(f), im = $('img', f);
     f.setAttribute('data-cursor', 'View'); f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', `View ${d.n}${d.c ? ', ' + d.c : ''}`);
     f.insertAdjacentHTML('beforeend', '<span class="pv-pill" aria-hidden="true">View design <b>&#8599;</b></span>');
+    const host = (d.n || 'site').toLowerCase().replace(/[^a-z0-9]+/g, '') + '.com';
+    f.insertAdjacentHTML('afterbegin', `<span class="fx-bar" aria-hidden="true"><i></i><i></i><i></i><u>${esc(host)}</u></span>`);
+    const toast = d.k === 'shop' ? 'New order &middot; &#8377;2,499 &middot; paid by UPI' : d.k === 'dash' ? 'Report ready' : 'New enquiry';
+    f.insertAdjacentHTML('beforeend', `<span class="fx-cur" style="--v:${fxN++ % 3}" aria-hidden="true"></span><span class="fx-toast" aria-hidden="true"><b></b>${toast}</span>`);
+    if (fxIO) fxIO.observe(f);
     if (!hasG || !im) return;
     f.addEventListener('pointerenter', () => gsap.to(im, { scale: 1.16, xPercent: -3, yPercent: -5, duration: 7, ease: 'sine.inOut', overwrite: true }));
     f.addEventListener('pointerleave', () => gsap.to(im, { scale: 1, xPercent: 0, yPercent: 0, duration: .9, ease: 'expo.out', overwrite: true }));
