@@ -8,7 +8,7 @@
 window.__ivia = 1;
 
 /* ---- Edit these once and every page updates ---- */
-const CONFIG = { email: 'connect@bidvista.org', whatsapp: '918607070505', place: 'India' };
+const CONFIG = { email: 'connect@iviasolutions.in', whatsapp: '918607070505', place: 'India' };
 
 const touch = matchMedia('(hover: none)').matches;
 const small = innerWidth < 760;
