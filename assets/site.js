@@ -163,8 +163,18 @@ function initRoom() {
    WORK: illustrative project previews (swap with real screenshots)
    ===================================================================== */
 const MS = id => `assets/work/${id}.webp`;
-/* Real sites from the MotionSites library: the motion-first style we build in */
+const LIVE = (f, ext = 'webp') => ({ img: `assets/work/ms-${f}-poster.jpg`, v: `assets/work/ms-${f}.${ext}` });
 const WORK = [
+  // these carry the design's real recorded motion; hover (or scrolling past on a phone) plays it
+  { n: 'Redline Collective', c: 'Marketing agency website', k: 'web', ...LIVE('creative-agency') },
+  { n: 'Fieldwork', c: 'Agritech product site', k: 'web', ...LIVE('impact-ventures') },
+  { n: 'Roomboard', c: 'Team dashboard', k: 'dash', ...LIVE('dashboard-ui') },
+  { n: 'Daisy Wild', c: 'Beauty brand · Shopify', k: 'shop', ...LIVE('daisy-wild') },
+  { n: 'Curious AI', c: 'AI course landing page', k: 'web', ...LIVE('growth-saas') },
+  { n: 'Mainframe', c: 'Interactive studio site', k: 'app', ...LIVE('retro-futurist') },
+  { n: 'Bloom Portfolio', c: 'Photographer portfolio', k: 'web', ...LIVE('creative-portfolio') },
+  { n: 'Alwayzz', c: 'Design subscription site', k: 'web', ...LIVE('subscription-agency', 'mp4') },
+  { n: 'Script', c: 'SaaS landing page', k: 'dash', ...LIVE('workflow-saas') },
   { n: 'Orvante', c: 'Agency website', k: 'web', img: MS('hf_20261027_053930_87ab1421-7fc4-4597-a7ae-7039d2527f8b') },
   { n: 'Aperture Row', c: 'Camera store · Shopify', k: 'shop', img: MS('hf_20261123_104457_c0ea8833-256a-4b48-a20c-e9f4ae620faf') },
   { n: 'Penthouse Rain', c: 'Real-estate website', k: 'web', img: MS('hf_20261117_065919_b459fd24-ef98-4ef4-b6cd-68f1bfe1b10c') },
@@ -201,7 +211,7 @@ const WORK = [
   { n: 'Showroom', c: '3D showroom · Shopify', k: 'shop', img: MS('hf_20261114_015033_70380c67-4a70-464a-9b20-c3e15c39bdee') }
 ];
 function mockHTML(w, eager) {
-  return `<img class="shot" src="${w.img}" alt="${esc(w.n)}, ${esc(w.c)}" width="960" height="536"${eager ? '' : ' loading="lazy"'} decoding="async">`;
+  return `<img class="shot" src="${w.img}" alt="${esc(w.n)}, ${esc(w.c)}" width="960" height="536"${w.v ? ` data-live="${w.v}"` : ''}${eager ? '' : ' loading="lazy"'} decoding="async">`;
 }
 function initWork() {
   /* 3D ring on the home page */
@@ -846,6 +856,28 @@ $$('.cta .display').forEach(h => { if (!reduce) gsap.fromTo(h, { scale: 1.35, le
       .to(q('.fx-toast'), { y: -10, opacity: 0, duration: .35 }, 4.5);
     return tl;
   };
+  // cards with real footage: the moving file loads only on first hover, then fades in over the still poster
+  const liveIO = touch && 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target._live(e.isIntersecting)), { threshold: .5 }) : null;
+  const live = (f, im) => {
+    if (reduce) return;
+    f.classList.add('has-live');
+    const vp = document.createElement('span'); vp.className = 'fx-vp'; im.before(vp); vp.appendChild(im);
+    let el = null;
+    f._live = on => {
+      if (on && !el) {
+        const vid = /\.mp4$/.test(im.dataset.live);
+        el = document.createElement(vid ? 'video' : 'img'); el.className = 'fx-live'; el.setAttribute('aria-hidden', 'true');
+        if (vid) { el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'auto'; } else el.alt = '';
+        el.addEventListener(vid ? 'playing' : 'load', () => el && f.classList.add('is-live'));
+        el.src = im.dataset.live; vp.appendChild(el); if (vid) el.play().catch(() => {});
+      } else if (!on && el) {
+        // drop the element so a hidden animated webp stops decoding; next hover restarts it from frame one
+        const gone = el; el = null; f.classList.remove('is-live'); setTimeout(() => gone.remove(), 400);
+      }
+    };
+    if (liveIO) liveIO.observe(f);
+    else { f.addEventListener('pointerenter', () => f._live(true)); f.addEventListener('pointerleave', () => f._live(false)); f.addEventListener('focus', () => f._live(true)); f.addEventListener('blur', () => f._live(false)); }
+  };
   const tls = new Map();
   const play = f => { const t = tls.get(f); if (t) { gsap.killTweensOf(t); t.play(); } };
   const stop = f => { const t = tls.get(f); if (!t) return; t.pause(); gsap.to(t, { time: 0, duration: .6, ease: 'power2.out', onComplete: () => { const u = $('.fx-bar u', f); if (u && f.dataset.host) u.textContent = f.dataset.host; } }); };
@@ -857,6 +889,7 @@ $$('.cta .display').forEach(h => { if (!reduce) gsap.fromTo(h, { scale: 1.35, le
     f.insertAdjacentHTML('beforeend', '<span class="pv-pill" aria-hidden="true">View design <b>&#8599;</b></span>');
     const host = (d.n || 'site').toLowerCase().replace(/[^a-z0-9]+/g, '') + '.com';
     f.insertAdjacentHTML('afterbegin', `<span class="fx-bar" aria-hidden="true"><i></i><i></i><i></i><u>${esc(host)}</u></span>`);
+    if (im && im.dataset.live) { live(f, im); return; }
     if (!hasG || !im) return;
     tls.set(f, tour(f, d, im));
     if (fxIO) fxIO.observe(f);
@@ -873,7 +906,7 @@ $$('.cta .display').forEach(h => { if (!reduce) gsap.fromTo(h, { scale: 1.35, le
   const pad = n => String(n).padStart(2, '0');
   const show = i => {
     idx = (i + list.length) % list.length; const f = list[idx], d = capOf(f), src = $('img', f);
-    img.src = src.currentSrc || src.src; img.alt = `${d.n}${d.c ? ', ' + d.c : ''}`;
+    img.src = !reduce && /\.webp$/.test(src.dataset.live || '') ? src.dataset.live : src.currentSrc || src.src; img.alt = `${d.n}${d.c ? ', ' + d.c : ''}`;
     $('.pv-cap b', pv).textContent = d.n; $('.pv-cap span', pv).textContent = d.c;
     $('.pv-url', pv).textContent = f.closest('.store-shots') ? `${d.c} · ${d.n}` : d.n;
     $('.pv-n', pv).textContent = `${pad(idx + 1)} / ${pad(list.length)}`;
