@@ -8,7 +8,7 @@
 window.__ivia = 1;
 
 /* ---- Edit these once and every page updates ---- */
-const CONFIG = { email: 'connect@iviasolutions.in', whatsapp: '918607070505', place: 'India' };
+const CONFIG = { email: 'connect@iviasolutions.in', support: 'support@iviasolutions.in', whatsapp: '918607070505', place: 'India' };
 
 const touch = matchMedia('(hover: none)').matches;
 const small = innerWidth < 760;
@@ -97,7 +97,7 @@ if (foot) foot.innerHTML = `<div class="wrap">
 <p class="muted" style="margin-top:18px;max-width:36ch">100+ websites and apps built from scratch, AI and voice agents that work for you, WhatsApp bots that answer for you, and Google visibility that brings customers in.</p></div>
 <div><h4>Build</h4><a href="work">Our Work</a><a href="build">Websites & Apps</a><a href="build#stores">Shopify & WooCommerce</a><a href="build#scope">Hosting & Domain</a><a href="stack">Tech Stack</a></div>
 <div><h4>Automate & Grow</h4><a href="ai">AI Integrations</a><a href="voice">AI Voice Agents</a><a href="whatsapp">WhatsApp Bots</a><a href="analytics">Analytics & Tracking</a><a href="growth">Google Business & Ads</a><a href="https://www.iviasolutions.in/" target="_blank" rel="noopener">Marketing &#8599;</a></div>
-<div><h4>Talk to us</h4><a href="contact">Project form</a><a href="blog">Blog</a><a href="${waHref()}" target="_blank" rel="noopener">WhatsApp ↗</a><span class="muted" style="display:block;padding:5px 0">${esc(CONFIG.email)}</span></div></div>
+<div><h4>Talk to us</h4><a href="contact">Project form</a><a href="blog">Blog</a><a href="${waHref()}" target="_blank" rel="noopener">WhatsApp ↗</a><span class="muted" style="display:block;padding:5px 0">${esc(CONFIG.email)}</span><a href="mailto:${esc(CONFIG.support)}">Support: ${esc(CONFIG.support)}</a></div></div>
 <div class="bigword" aria-hidden="true">${'ivia studio'.split('').map((c, i) => `<span${i > 4 ? ' class="grad"' : ''}>${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</div>
 <div class="fbot"><span>© ${new Date().getFullYear()} Ivia Studio · ${esc(CONFIG.place)}</span><span>A sister studio of ivia solutions.</span></div></div>`;
 $$('[data-ic]').forEach(e => e.innerHTML = svg(e.dataset.ic));
