@@ -918,3 +918,13 @@ h2.t{margin-bottom:28px}
 .frame.is-live .fx-live{opacity:1}
 .frame.has-live .fx-bar u::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:#ff4d4d;vertical-align:middle;opacity:0;transition:opacity .3s}
 .frame.is-live .fx-bar u::after{opacity:1}
+
+/* services page cards: whole card is a link */
+.svc-c{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}
+.svc-c h3{margin:0}
+.svc-c .tags{margin-top:auto}
+.svc-n{position:absolute;top:22px;right:24px;font:500 13px var(--fm,monospace);letter-spacing:.1em;opacity:.45}
+.svc-go{display:inline-flex;gap:8px;font-weight:700;font-size:14px;color:var(--accB)}
+.svc-go span{transition:transform .4s var(--ease)}
+.svc-c:hover .svc-go span,.svc-c:focus-visible .svc-go span{transform:translateX(5px)}
+.svc-c:hover{border-color:var(--accB)}

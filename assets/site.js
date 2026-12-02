@@ -65,10 +65,10 @@ const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
    SHARED CHROME: sky canvas, loader, tiles, cursor, nav, menu, footer
    ===================================================================== */
 /* [href, label, page key]: the same links in the top bar and the menu, like iviasolutions.in */
-const LINKS = [['./', 'Home', 'home'], ['./#services', 'Services', 'svc'], ['work', 'Our Work', 'work'], ['blog', 'Blog', 'blog'], ['contact', 'Contact', 'contact']];
+const LINKS = [['./', 'Home', 'home'], ['services', 'Services', 'svc'], ['work', 'Our Work', 'work'], ['blog', 'Blog', 'blog'], ['contact', 'Contact', 'contact']];
 /* every service, shown in the Services dropdown and the menu's side column */
 const SVCS = [['build', 'Websites & Apps', 'Built from scratch, fast', 'layout'], ['build#stores', 'Shopify & WooCommerce', 'Stores that sell', 'cart'], ['ai', 'AI Integrations', 'Chatbots on your data', 'spark'], ['voice', 'AI Voice Agents', 'Answer every call', 'mic'], ['whatsapp', 'WhatsApp Bots', 'Replies, orders, follow-ups', 'chat'], ['growth', 'Google Growth', 'Business Profile & Ads', 'search'], ['analytics', 'Analytics & Tracking', 'GA4, Pixel, Clarity', 'chart'], ['stack', 'Tech Stack', 'What we build with', 'server']];
-const SVC_PAGES = ['build', 'ai', 'voice', 'whatsapp', 'growth', 'analytics', 'stack'];
+const SVC_PAGES = ['services', 'build', 'ai', 'voice', 'whatsapp', 'growth', 'analytics', 'stack'];
 const waHref = txt => { const d = CONFIG.whatsapp.replace(/\D/g, ''); return `https://wa.me/${d.length > 7 ? d : ''}?text=${encodeURIComponent(txt || 'Hi Ivia Studio, I want to talk about a project.')}`; };
 let seen = false; try { seen = sessionStorage.getItem('ivst_seen') === '1'; sessionStorage.setItem('ivst_seen', '1'); } catch (e) {}
 const useLoader = page === 'home' && !seen && !reduce;
@@ -90,7 +90,7 @@ ${useLoader ? '<div id="loader" aria-hidden="true"><div class="lc"><img src="ass
 <div class="ov-svc"><small>Services</small>${SVCS.map(([h, t]) => `<a href="${h}" class="${h === page ? 'on' : ''}">${t}</a>`).join('')}</div></div>
 <div id="mega" aria-hidden="true"><div class="mg-in"><div class="mg-grid">${SVCS.map(([h, t, d, ic]) => `<a class="mg-i" href="${h}"><span class="ico">${svg(ic)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}</div>
 <a class="mg-pr" href="contact"><small>Start a project</small><b>Tell us what<br>you need</b><span>Reply within a day &#8594;</span></a>
-<div class="mg-all"><span>Build, automate and grow under one team.</span><a href="./#services">All services &#8594;</a></div></div></div>`);
+<div class="mg-all"><span>Build, automate and grow under one team.</span><a href="services">All services &#8594;</a></div></div></div>`);
 const foot = $('footer');
 if (foot) foot.innerHTML = `<div class="wrap">
 <div class="fcols"><div><a class="logo" href="./">${LOGO}</a>
