@@ -64,8 +64,11 @@ const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 /* =====================================================================
    SHARED CHROME: sky canvas, loader, tiles, cursor, nav, menu, footer
    ===================================================================== */
-/* [href, menu label, page key, short label for the desktop bar (only those with one show there)] */
-const LINKS = [['./', 'Home', 'home', 'Home'], ['work', 'Our Work', 'work', 'Work'], ['build', 'Websites & Apps', 'build', 'Websites'], ['ai', 'AI', 'ai', 'AI'], ['voice', 'Voice Agents', 'voice', 'Voice'], ['whatsapp', 'WhatsApp Bots', 'whatsapp', 'WhatsApp'], ['growth', 'Google Growth', 'growth', 'Growth'], ['analytics', 'Analytics & Tracking', 'analytics'], ['stack', 'Tech Stack', 'stack'], ['contact', 'Contact', 'contact'], ['locations', 'Locations', 'locations'], ['blog', 'Blog', 'blog']];
+/* [href, label, page key]: the same links in the top bar and the menu, like iviasolutions.in */
+const LINKS = [['./', 'Home', 'home'], ['./#services', 'Services', 'svc'], ['work', 'Our Work', 'work'], ['blog', 'Blog', 'blog'], ['contact', 'Contact', 'contact']];
+/* every service, shown in the Services dropdown and the menu's side column */
+const SVCS = [['build', 'Websites & Apps', 'Built from scratch, fast', 'layout'], ['build#stores', 'Shopify & WooCommerce', 'Stores that sell', 'cart'], ['ai', 'AI Integrations', 'Chatbots on your data', 'spark'], ['voice', 'AI Voice Agents', 'Answer every call', 'mic'], ['whatsapp', 'WhatsApp Bots', 'Replies, orders, follow-ups', 'chat'], ['growth', 'Google Growth', 'Business Profile & Ads', 'search'], ['analytics', 'Analytics & Tracking', 'GA4, Pixel, Clarity', 'chart'], ['stack', 'Tech Stack', 'What we build with', 'server']];
+const SVC_PAGES = ['build', 'ai', 'voice', 'whatsapp', 'growth', 'analytics', 'stack'];
 const waHref = txt => { const d = CONFIG.whatsapp.replace(/\D/g, ''); return `https://wa.me/${d.length > 7 ? d : ''}?text=${encodeURIComponent(txt || 'Hi Ivia Studio, I want to talk about a project.')}`; };
 let seen = false; try { seen = sessionStorage.getItem('ivst_seen') === '1'; sessionStorage.setItem('ivst_seen', '1'); } catch (e) {}
 const useLoader = page === 'home' && !seen && !reduce;
@@ -77,22 +80,24 @@ ${useLoader ? '<div id="loader" aria-hidden="true"><div class="lc"><img src="ass
 <div id="cur" aria-hidden="true"></div><div id="ring" aria-hidden="true"><span></span></div><div id="prog" aria-hidden="true"></div>
 <header class="nav">
   <a class="logo" href="./" aria-label="Ivia Studio home" data-label="ivia studio">${LOGO}</a>
-  <nav aria-label="Main"><ul>${LINKS.filter(l => l[3]).map(([h, t, k, s]) => `<li><a href="${h}" class="${k === page ? 'on' : ''}">${s}</a></li>`).join('')}<li><a class="sister" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><i class="sd" aria-hidden="true"></i>Marketing<b aria-hidden="true">&#8599;</b></a></li></ul></nav>
+  <nav aria-label="Main"><ul>${LINKS.map(([h, t, k]) => `<li><a href="${h}" class="${k === page || (k === 'svc' && SVC_PAGES.includes(page)) ? 'on' : ''}"${k === 'svc' ? ' data-mega aria-haspopup="true" aria-expanded="false"' : ''}>${k === 'work' ? 'Work' : t}</a></li>`).join('')}<li><a class="sister" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><i class="sd" aria-hidden="true"></i>Marketing<b aria-hidden="true">&#8599;</b></a></li></ul></nav>
   <div class="nav-r"><a class="nav-cta" href="contact">Start a project</a>
-  ${page === 'home' ? '' : '<a class="home-m" href="./" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>'}
   <a class="sister-m" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><i class="sd" aria-hidden="true"></i>Marketing</a>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span class="mlbl">Menu</span><span class="bars"><b></b><b></b></span></button></div>
 </header>
-<div id="overlay" aria-hidden="true"><ul>${LINKS.map(([h, t, k]) => `<li><a class="big ${k === page ? 'on' : ''}" href="${h}"><span class="t">${t}</span></a></li>`).join('')}<li><a class="big sister" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><span class="t">Marketing</span><sup>&#8599;</sup></a></li></ul>
-<div class="ov-foot"><span>${esc(CONFIG.email)}</span><a href="${waHref()}" target="_blank" rel="noopener">WhatsApp ↗</a><span>${esc(CONFIG.place)}</span></div></div>`);
+<div id="overlay" aria-hidden="true"><div class="ov-main"><ul>${LINKS.map(([h, t, k]) => `<li><a class="big ${k === page || (k === 'svc' && SVC_PAGES.includes(page)) ? 'on' : ''}" href="${h}"><span class="t">${t}</span></a></li>`).join('')}<li><a class="big sister" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><span class="t">Marketing</span><sup>&#8599;</sup></a></li></ul>
+<div class="ov-foot"><span>${esc(CONFIG.email)}</span><a href="${waHref()}" target="_blank" rel="noopener">WhatsApp ↗</a><span>${esc(CONFIG.place)}</span></div></div>
+<div class="ov-svc"><small>Services</small>${SVCS.map(([h, t]) => `<a href="${h}" class="${h === page ? 'on' : ''}">${t}</a>`).join('')}</div></div>
+<div id="mega" aria-hidden="true"><div class="mg-in"><div class="mg-grid">${SVCS.map(([h, t, d, ic]) => `<a class="mg-i" href="${h}"><span class="ico">${svg(ic)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}</div>
+<a class="mg-pr" href="contact"><small>Start a project</small><b>Tell us what<br>you need</b><span>Reply within a day &#8594;</span></a>
+<div class="mg-all"><span>Build, automate and grow under one team.</span><a href="./#services">All services &#8594;</a></div></div></div>`);
 const foot = $('footer');
 if (foot) foot.innerHTML = `<div class="wrap">
 <div class="fcols"><div><a class="logo" href="./">${LOGO}</a>
 <p class="muted" style="margin-top:18px;max-width:36ch">100+ websites and apps built from scratch, AI and voice agents that work for you, WhatsApp bots that answer for you, and Google visibility that brings customers in.</p></div>
 <div><h4>Build</h4><a href="work">Our Work</a><a href="build">Websites & Apps</a><a href="build#stores">Shopify & WooCommerce</a><a href="build#scope">Hosting & Domain</a><a href="stack">Tech Stack</a></div>
 <div><h4>Automate & Grow</h4><a href="ai">AI Integrations</a><a href="voice">AI Voice Agents</a><a href="whatsapp">WhatsApp Bots</a><a href="analytics">Analytics & Tracking</a><a href="growth">Google Business & Ads</a><a href="https://www.iviasolutions.in/" target="_blank" rel="noopener">Marketing &#8599;</a></div>
-<div><h4>Talk to us</h4><a href="contact">Project form</a><a href="blog">Blog</a><a href="locations">Locations</a><a href="${waHref()}" target="_blank" rel="noopener">WhatsApp ↗</a><span class="muted" style="display:block;padding:5px 0">${esc(CONFIG.email)}</span></div></div>
-<div class="floc"><span>We build websites for</span> <a href="website-development-mumbai">Mumbai</a> · <a href="website-development-delhi">Delhi NCR</a> · <a href="website-development-bangalore">Bengaluru</a> · <a href="website-development-pune">Pune</a> · <a href="website-development-hyderabad">Hyderabad</a> · <a href="website-development-chennai">Chennai</a> · <a href="website-development-kolkata">Kolkata</a> · <a href="website-development-ahmedabad">Ahmedabad</a> · <a href="website-development-jaipur">Jaipur</a> · <a href="website-development-chandigarh">Chandigarh</a> · <a href="website-development-usa">USA</a> · <a href="website-development-uk">UK</a> · <a href="website-development-uae">UAE</a> · <a href="website-development-australia">Australia</a> · <a href="website-development-canada">Canada</a> · <a href="website-development-singapore">Singapore</a></div>
+<div><h4>Talk to us</h4><a href="contact">Project form</a><a href="blog">Blog</a><a href="${waHref()}" target="_blank" rel="noopener">WhatsApp ↗</a><span class="muted" style="display:block;padding:5px 0">${esc(CONFIG.email)}</span></div></div>
 <div class="bigword" aria-hidden="true">${'ivia studio'.split('').map((c, i) => `<span${i > 4 ? ' class="grad"' : ''}>${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</div>
 <div class="fbot"><span>© ${new Date().getFullYear()} Ivia Studio · ${esc(CONFIG.place)}</span><span>A sister studio of ivia solutions.</span></div></div>`;
 $$('[data-ic]').forEach(e => e.innerHTML = svg(e.dataset.ic));
@@ -564,7 +569,8 @@ const isInternal = a => { const h = a.getAttribute('href') || ''; return /^(\.\/
 document.addEventListener('click', e => {
   if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
   const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
-  const h = a.getAttribute('href');
+  let h = a.getAttribute('href');
+  if (page === 'home' && h.startsWith('./#')) h = h.slice(2); // same-page section link from the menu
   if (h.startsWith('#')) { let t = null; try { t = h.length > 1 ? $(h) : null; } catch (x) {} if (t) { e.preventDefault(); closeMenu(); setTimeout(() => scrollToEl(t), 300); } return; }
   if (!isInternal(a)) return;
   e.preventDefault();
@@ -614,6 +620,7 @@ function openMenu() {
   gsap.to(ov, { clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'expo.inOut' });
   gsap.fromTo(ovLinks, { yPercent: 110 }, { yPercent: 0, stagger: .06, duration: 1, delay: .3, ease: 'expo.out' });
   gsap.fromTo('.ov-foot', { opacity: 0, y: 20 }, { opacity: 1, y: 0, delay: .7 });
+  gsap.fromTo('.ov-svc > *', { opacity: 0, x: 30 }, { opacity: 1, x: 0, stagger: .04, duration: .7, delay: .45, ease: 'expo.out' });
   scramble($('.mlbl', menuBtn), 'Close');
 }
 function closeMenu() {
@@ -622,6 +629,36 @@ function closeMenu() {
   scramble($('.mlbl', menuBtn), 'Menu');
 }
 menuBtn.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
+/* Services dropdown on desktop: every service in one place, as on iviasolutions.in */
+const mega = $('#mega'), mLink = $('.nav ul [data-mega]');
+if (mega && mLink && !touch) {
+  let mt, mOn = false;
+  const mItems = $$('.mg-i, .mg-pr, .mg-all', mega);
+  const mShow = () => {
+    clearTimeout(mt); if (mOn || menuOpen) return; mOn = true;
+    mega.classList.add('on'); mega.setAttribute('aria-hidden', 'false'); mLink.setAttribute('aria-expanded', 'true');
+    if (reduce) return;
+    gsap.killTweensOf(mega);
+    gsap.fromTo(mega, { opacity: 0, y: -14, clipPath: 'inset(0% 0% 100% 0% round 26px)' }, { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 26px)', duration: .6, ease: 'expo.out' });
+    gsap.fromTo(mItems, { y: 18, opacity: 0 }, { y: 0, opacity: 1, stagger: .03, duration: .6, ease: 'expo.out', delay: .05 });
+  };
+  const mHide = now => {
+    clearTimeout(mt);
+    mt = setTimeout(() => {
+      if (!mOn) return; mOn = false; mLink.setAttribute('aria-expanded', 'false');
+      const done = () => { if (!mOn) { mega.classList.remove('on'); mega.setAttribute('aria-hidden', 'true'); } };
+      reduce ? done() : gsap.to(mega, { opacity: 0, y: -10, duration: .25, ease: 'power2.in', onComplete: done });
+    }, now === true ? 0 : 170);
+  };
+  [mLink, mega].forEach(el => { el.addEventListener('mouseenter', mShow); el.addEventListener('mouseleave', mHide); });
+  mLink.addEventListener('focus', mShow);
+  mega.addEventListener('focusout', e => { if (!mega.contains(e.relatedTarget) && e.relatedTarget !== mLink) mHide(); });
+  mLink.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); mShow(); const f = $('.mg-i', mega); f && f.focus(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mOn) { mHide(true); mLink.focus(); } });
+  addEventListener('scroll', () => { if (mOn && !mega.matches(':hover')) mHide(true); }, { passive: true });
+  mega.addEventListener('click', e => { if (e.target.closest('a')) mHide(true); });
+  if (!reduce) $$('.mg-i', mega).forEach(a => a.addEventListener('mouseenter', () => { const i = $('.ico', a); i && gsap.fromTo(i, { rotate: -25, scale: .7 }, { rotate: 0, scale: 1, duration: .6, ease: 'back.out(3)' }); }));
+}
 addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
 /* magnetic buttons with directional fill */
@@ -709,7 +746,7 @@ $$('.step').forEach(s => ScrollTrigger.create({ trigger: s, start: 'top 70%', on
 if ($('.hero') && heroH && !reduce) gsap.fromTo(heroH, { y: 0, opacity: 1 }, { y: -60, opacity: .15, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: '35% top', end: 'bottom top', scrub: 1 } });
 /* stacking service cards: each one sinks back as the next slides over it */
 const sc = $$('.scards .panel');
-if (innerWidth > 900) sc.forEach((p, i) => { if (i === sc.length - 1) return; gsap.to(p, { scale: .9, filter: 'brightness(.55)', ease: 'none', scrollTrigger: { trigger: sc[i + 1], start: 'top bottom', end: 'top 120px', scrub: true } }); });
+if (innerWidth > 900) sc.forEach((p, i) => { if (i === sc.length - 1) return; gsap.to(p, { scale: .94, ease: 'none', scrollTrigger: { trigger: sc[i + 1], start: 'top 85%', end: 'top 120px', scrub: 1.2 } }); });
 /* footer word */
 const bw = $$('.bigword span');
 if (bw.length) gsap.fromTo(bw, { yPercent: 100, y: 0, opacity: 0 }, { yPercent: 0, y: 0, opacity: 1, stagger: .04, duration: 1, ease: 'expo.out', clearProps: 'transform', onComplete: () => $('.bigword').classList.add('in'), scrollTrigger: { trigger: '.bigword', start: 'top 98%' } });
@@ -723,13 +760,14 @@ if (tvIn.length && !reduce) {
 /* ---- fx: hero service chips pop in after the headline ---- */
 if ($('.svc-chips') && !reduce) intro.from('.svc-chips li', { y: 18, opacity: 0, stagger: .07, duration: .8, ease: 'power3.out' }, '-=.9');
 /* ---- fx: every product visual switches on as it scrolls in ---- */
-$$('.panel .vis, .term, .stack-vis, .wgrid .wcard, .phone, .browser, .chat, .demo, .mapcard, .serp, .bmock, .embed').forEach(el => {
+$$('.term, .stack-vis, .wgrid .wcard, .phone, .browser, .chat, .demo, .mapcard, .serp, .bmock, .embed').forEach(el => {
   if (reduce || el.closest('.hero,.skyhero,.ring')) return;
   if (lite) { gsap.from(el, { opacity: 0, y: 30, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }); return; }
   gsap.fromTo(el, { clipPath: 'inset(49.5% 0% 49.5% 0%)', filter: 'brightness(4) saturate(0)' },
     { clipPath: 'inset(0% 0% 0% 0%)', filter: 'brightness(1) saturate(1)', duration: 1.15, ease: 'expo.inOut', clearProps: 'clipPath,filter',
       scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
 });
+if (!reduce) $$('.panel .vis').forEach(el => { if (el.closest('.hero,.skyhero')) return; gsap.from(el, { opacity: 0, y: 40, scale: .97, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); });
 /* ---- fx: the ring of work glides in from depth ---- */
 const rs = $('.ring-stage');
 if (rs && !reduce) gsap.fromTo(rs, { scale: .7, opacity: 0, rotateX: 30, filter: 'blur(8px)' }, { scale: 1, opacity: 1, rotateX: 0, filter: 'blur(0px)', duration: 1.6, ease: 'expo.out', clearProps: 'filter', scrollTrigger: { trigger: rs, start: 'top 85%', once: true } });
@@ -764,21 +802,65 @@ $$('.cta .display').forEach(h => { if (!reduce) gsap.fromTo(h, { scale: 1.35, le
   const hasG = typeof gsap !== 'undefined' && !reduce;
   const capOf = f => { const it = f.closest('.witem, figure'); const b = it && $('.wcap b, figcaption b', it), s = it && $('.wcap span, figcaption span', it);
     return { n: b ? b.textContent : '', c: s ? s.textContent : '', k: it && it.dataset.k ? it.dataset.k : (f.closest('.store-shots') ? 'shop' : '') }; };
-  let fxN = 0;
-  // run the fake cursor/toast only while the frame is on screen
-  const fxIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)), { threshold: .35 }) : null;
+  // a 5-second "tour" of each design: camera moves over the screenshot while a live layer plays (cart, chart, app, form)
+  const LAYER = {
+    shop: '<span class="fx-add"><b>&#10003;</b>Added to cart</span><span class="fx-toast"><b></b>New order &middot; paid by UPI</span>',
+    dash: '<span class="fx-chart"><small>Live report</small><span class="fx-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="fx-toast"><b></b>Report ready</span>',
+    app: '<span class="fx-note"><b>&#9679;</b><span><strong>New booking</strong><small>just now</small></span></span><span class="fx-toast"><b></b>Synced</span>',
+    web: '<span class="fx-form"><i></i><i></i><u>Send</u></span><span class="fx-toast"><b></b>New enquiry</span>'
+  };
+  const tour = (f, d, im) => {
+    const k = LAYER[d.k] ? d.k : 'web';
+    f.classList.add('fx-' + k);
+    const vp = document.createElement('span'); vp.className = 'fx-vp'; im.before(vp); vp.appendChild(im);
+    vp.insertAdjacentHTML('beforeend', `<span class="fx-shine" aria-hidden="true"></span><span class="fx-layer" aria-hidden="true">${LAYER[k]}</span><span class="fx-prog" aria-hidden="true"></span>`);
+    const q = sel => vp.querySelectorAll(sel), u = $('.fx-bar u', f), host = u ? u.textContent : '';
+    const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: .4, defaults: { ease: 'sine.inOut' },
+      onRepeat: () => { if (u) u.textContent = host; } });
+    f.dataset.host = host;
+    // camera: top-left headline, across to the product, down to the call to action, back
+    tl.fromTo(im, { scale: 1, xPercent: 0, yPercent: 0 }, { scale: 1.2, xPercent: 7, yPercent: 7, duration: 1.4 }, 0)
+      .to(im, { scale: 1.26, xPercent: -8, yPercent: 2, duration: 1.4 }, 1.4)
+      .to(im, { scale: 1.16, xPercent: 0, yPercent: -7, duration: 1.4 }, 2.8)
+      .to(im, { scale: 1, xPercent: 0, yPercent: 0, duration: .8, ease: 'power2.inOut' }, 4.2)
+      .fromTo(q('.fx-prog'), { scaleX: 0 }, { scaleX: 1, duration: 5, ease: 'none' }, 0)
+      .fromTo(q('.fx-shine'), { xPercent: -120 }, { xPercent: 120, duration: 1.1, ease: 'power2.inOut' }, .2);
+    if (k === 'shop') {
+      tl.fromTo(q('.fx-add'), { y: 30, opacity: 0, scale: .8 }, { y: 0, opacity: 1, scale: 1, duration: .5, ease: 'back.out(2.4)' }, 1.6)
+        .to(q('.fx-add'), { y: -12, opacity: 0, duration: .4 }, 3);
+    } else if (k === 'dash') {
+      tl.fromTo(q('.fx-chart'), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out' }, 1)
+        .fromTo(q('.fx-bars i'), { scaleY: .08 }, { scaleY: 1, duration: .9, stagger: .12, ease: 'back.out(1.6)' }, 1.3)
+        .to(q('.fx-chart'), { y: 12, opacity: 0, duration: .4 }, 4.2);
+    } else if (k === 'app') {
+      tl.fromTo(q('.fx-note'), { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'back.out(1.8)' }, 1.2)
+        .to(q('.fx-note'), { y: -60, opacity: 0, duration: .45, ease: 'power2.in' }, 3.4);
+    } else {
+      tl.fromTo(q('.fx-form'), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out' }, 1.2)
+        .fromTo(q('.fx-form i'), { scaleX: 0 }, { scaleX: 1, duration: .6, stagger: .35, ease: 'power2.out' }, 1.6)
+        .fromTo(q('.fx-form u'), { scale: 1 }, { scale: .9, duration: .12, yoyo: true, repeat: 1 }, 2.7)
+        .to(q('.fx-form'), { y: 12, opacity: 0, duration: .4 }, 3.2);
+      if (u) tl.call(() => { u.textContent = host + '/contact'; }, null, 1.2);
+    }
+    tl.fromTo(q('.fx-toast'), { y: -10, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: 'power3.out' }, 3.1)
+      .to(q('.fx-toast'), { y: -10, opacity: 0, duration: .35 }, 4.5);
+    return tl;
+  };
+  const tls = new Map();
+  const play = f => { const t = tls.get(f); if (t) { gsap.killTweensOf(t); t.play(); } };
+  const stop = f => { const t = tls.get(f); if (!t) return; t.pause(); gsap.to(t, { time: 0, duration: .6, ease: 'power2.out', onComplete: () => { const u = $('.fx-bar u', f); if (u && f.dataset.host) u.textContent = f.dataset.host; } }); };
+  // phones have no hover, so each preview plays while it is on screen
+  const fxIO = hasG && touch && 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(e.target) : stop(e.target)), { threshold: .5 }) : null;
   $$(FR).forEach(f => {
     const d = capOf(f), im = $('img', f);
     f.setAttribute('data-cursor', 'View'); f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', `View ${d.n}${d.c ? ', ' + d.c : ''}`);
     f.insertAdjacentHTML('beforeend', '<span class="pv-pill" aria-hidden="true">View design <b>&#8599;</b></span>');
     const host = (d.n || 'site').toLowerCase().replace(/[^a-z0-9]+/g, '') + '.com';
     f.insertAdjacentHTML('afterbegin', `<span class="fx-bar" aria-hidden="true"><i></i><i></i><i></i><u>${esc(host)}</u></span>`);
-    const toast = d.k === 'shop' ? 'New order &middot; &#8377;2,499 &middot; paid by UPI' : d.k === 'dash' ? 'Report ready' : 'New enquiry';
-    f.insertAdjacentHTML('beforeend', `<span class="fx-cur" style="--v:${fxN++ % 3}" aria-hidden="true"></span><span class="fx-toast" aria-hidden="true"><b></b>${toast}</span>`);
-    if (fxIO) fxIO.observe(f);
     if (!hasG || !im) return;
-    f.addEventListener('pointerenter', () => gsap.to(im, { scale: 1.16, xPercent: -3, yPercent: -5, duration: 7, ease: 'sine.inOut', overwrite: true }));
-    f.addEventListener('pointerleave', () => gsap.to(im, { scale: 1, xPercent: 0, yPercent: 0, duration: .9, ease: 'expo.out', overwrite: true }));
+    tls.set(f, tour(f, d, im));
+    if (fxIO) fxIO.observe(f);
+    else { f.addEventListener('pointerenter', () => play(f)); f.addEventListener('pointerleave', () => stop(f)); f.addEventListener('focus', () => play(f)); f.addEventListener('blur', () => stop(f)); }
   });
 
   const pv = document.createElement('div'); pv.id = 'pv'; pv.hidden = true;
