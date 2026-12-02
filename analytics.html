@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 <script>document.documentElement.className='js';setTimeout(function(){if(!window.__ivia)document.documentElement.className=''},3000)</script>
 <script src="assets/tracking.js?v=3"></script>
 </head>
@@ -39,7 +39,7 @@
     <h1 class="display" id="h1">Know who visits.<br>And what <span class="grad">works.</span></h1>
     <div class="hero-foot">
       <p class="lead" data-reveal style="--d:300ms">Every site we build ships with tracking set up properly: who visited, from which city and source, what they clicked, and which visits became calls, WhatsApp chats and form leads. One dashboard you can actually read.</p>
-      <div class="row" data-reveal style="--d:450ms"><a class="btn solid" href="contact?s=build" data-magnetic>Set up my tracking <span class="ar-slot"></span></a><a class="btn" href="#tools">What we set up</a></div>
+      <div class="row" data-reveal style="--d:450ms"><a class="btn solid" href="contact?s=build" data-magnetic>Set up my tracking <span class="ar-slot"></span></a><a class="btn" href="#dashboards">See the dashboards</a></div>
     </div>
   </div>
 </section>
@@ -58,6 +58,37 @@
   <div class="dash-t"><div><span>Mumbai</span><i style="--w:82%"></i></div><div><span>Pune</span><i style="--w:54%"></i></div><div><span>Delhi</span><i style="--w:41%"></i></div><div><span>Bengaluru</span><i style="--w:33%"></i></div></div>
   <div class="dash-src"><span>Google</span><span>Instagram</span><span>Direct</span><span>WhatsApp</span></div>
 </div><p class="note" style="margin-top:14px;text-align:center">Sample dashboard with example numbers.</p></div>
+  </div>
+</section>
+
+<section class="band" id="dashboards" aria-labelledby="dsh-h">
+  <div class="wrap">
+    <div class="head"><h2 class="t" id="dsh-h">Dashboards anyone <span class="grad">can read.</span></h2><p class="lead" data-reveal>No digging through five tools. Your visitors, leads, ads and what people click, on one simple screen you can check from your phone in a minute.</p></div>
+    <div class="viz-g">
+      <figure class="viz" data-reveal>
+        <div class="viz-h"><b>Visitors this month</b><em>+18%</em></div>
+        <svg class="viz-line" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="vzA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d84ff" stop-opacity=".45"/><stop offset="1" stop-color="#6d84ff" stop-opacity="0"/></linearGradient></defs><path class="ar" d="M0 96 L30 88 L60 92 L90 70 L120 76 L150 54 L180 60 L210 38 L240 44 L270 22 L300 16 L300 120 L0 120Z" fill="url(#vzA)"/><path class="ln" d="M0 96 L30 88 L60 92 L90 70 L120 76 L150 54 L180 60 L210 38 L240 44 L270 22 L300 16" fill="none" stroke="#a9b8ff" stroke-width="2.5" vector-effect="non-scaling-stroke" pathLength="1"/></svg>
+        <figcaption>Google Analytics: visitors, pages and where they came from.</figcaption>
+      </figure>
+      <figure class="viz" data-reveal style="--d:80ms">
+        <div class="viz-h"><b>Leads by source</b><em>136 leads</em></div>
+        <div class="viz-donut"><svg viewBox="0 0 42 42" aria-hidden="true"><circle r="15.9" cx="21" cy="21" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/><circle class="sg" r="15.9" cx="21" cy="21" fill="none" stroke="#6d84ff" stroke-width="6" pathLength="100" style="--a:42;--o:0"/><circle class="sg" r="15.9" cx="21" cy="21" fill="none" stroke="#2fd47a" stroke-width="6" pathLength="100" style="--a:28;--o:-42"/><circle class="sg" r="15.9" cx="21" cy="21" fill="none" stroke="#ff8a5c" stroke-width="6" pathLength="100" style="--a:18;--o:-70"/><circle class="sg" r="15.9" cx="21" cy="21" fill="none" stroke="#a9b8ff" stroke-width="6" pathLength="100" style="--a:12;--o:-88"/></svg>
+          <ul><li><i style="background:#6d84ff"></i>Google</li><li><i style="background:#2fd47a"></i>WhatsApp</li><li><i style="background:#ff8a5c"></i>Instagram</li><li><i style="background:#a9b8ff"></i>Direct</li></ul></div>
+        <figcaption>Every call, WhatsApp and form tied to the ad or post it came from.</figcaption>
+      </figure>
+      <figure class="viz" data-reveal style="--d:160ms">
+        <div class="viz-h"><b>Where people tap</b><em>Heatmap</em></div>
+        <div class="viz-heat" aria-hidden="true"><span class="pg"><i></i><i></i><i></i><u></u></span><b style="--x:30%;--y:24%;--s:70px"></b><b style="--x:72%;--y:58%;--s:90px;--dl:.6s"></b><b style="--x:38%;--y:78%;--s:56px;--dl:1.2s"></b></div>
+        <figcaption>Microsoft Clarity: heatmaps and recordings show what people try to do.</figcaption>
+      </figure>
+      <figure class="viz" data-reveal style="--d:240ms">
+        <div class="viz-h"><b>Visit to lead</b><em>This week</em></div>
+        <div class="viz-fun" aria-hidden="true"><div style="--w:100%"><span>Visitors</span><b>4,812</b></div><div style="--w:62%"><span>Read a service page</span><b>2,984</b></div><div style="--w:24%"><span>Tapped call or WhatsApp</span><b>311</b></div><div style="--w:12%"><span>Became a lead</span><b>136</b></div></div>
+        <figcaption>See where people drop off, and fix that page first.</figcaption>
+      </figure>
+    </div>
+    <ul class="viz-pts" data-reveal><li><b>One screen</b>Website, ads, WhatsApp and calls together.</li><li><b>Plain words</b>Visitors, leads and sources, not jargon.</li><li><b>On your phone</b>Check it anywhere in under a minute.</li><li><b>Weekly summary</b>What changed and what to do next.</li></ul>
+    <p class="note" style="margin-top:18px">Sample dashboards with example numbers.</p>
   </div>
 </section>
 
@@ -91,7 +122,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/site.js?v=10"></script>
+<script src="assets/site.js?v=11"></script>
 <script src="assets/ivvy.js?v=8" defer></script>
 </body>
 </html>

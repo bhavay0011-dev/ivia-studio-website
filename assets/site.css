@@ -928,3 +928,41 @@ h2.t{margin-bottom:28px}
 .svc-go span{transition:transform .4s var(--ease)}
 .svc-c:hover .svc-go span,.svc-c:focus-visible .svc-go span{transform:translateX(5px)}
 .svc-c:hover{border-color:var(--accB)}
+
+/* analytics page: easy dashboards */
+.viz-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.viz{margin:0;border-radius:20px;background:#0e1122;border:1px solid rgba(255,255,255,.08);padding:18px;display:grid;gap:14px;align-content:start;color:#f3f1ec;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.viz-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}
+.viz-h em{font-style:normal;font-size:12px;color:#8af0be}
+.viz figcaption{font-size:13px;color:var(--mut);line-height:1.5}
+.viz-line{width:100%;height:130px;display:block;border-radius:12px;background:repeating-linear-gradient(0deg,transparent 0 29px,rgba(255,255,255,.05) 29px 30px)}
+.viz-line .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:vzdraw 5s var(--ease) infinite}
+.viz-line .ar{animation:vzfade 5s var(--ease) infinite}
+@keyframes vzdraw{0%{stroke-dashoffset:1}40%,100%{stroke-dashoffset:0}}
+@keyframes vzfade{0%,15%{opacity:0}45%,100%{opacity:1}}
+.viz-donut{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;min-height:130px}
+.viz-donut svg{width:120px;height:120px;transform:rotate(-90deg)}
+.viz-donut .sg{stroke-dasharray:0 100;stroke-dashoffset:var(--o);animation:vzseg 5s var(--ease) infinite}
+@keyframes vzseg{0%{stroke-dasharray:0 100}35%,100%{stroke-dasharray:var(--a) calc(100 - var(--a))}}
+.viz-donut ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13px}
+.viz-donut li{display:flex;align-items:center;gap:8px}.viz-donut li i{width:10px;height:10px;border-radius:3px}
+.viz-heat{position:relative;height:130px;border-radius:12px;background:#f3f1ec;overflow:hidden}
+.viz-heat .pg{position:absolute;inset:12px;display:grid;gap:8px;align-content:start}
+.viz-heat .pg i{display:block;height:9px;border-radius:5px;background:rgba(0,0,0,.12)}
+.viz-heat .pg i:first-child{width:60%;height:14px}.viz-heat .pg i:nth-child(3){width:75%}
+.viz-heat .pg u{justify-self:start;width:84px;height:22px;border-radius:99px;background:#3a55f5;margin-top:6px}
+.viz-heat b{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:radial-gradient(circle,rgba(255,40,40,.85),rgba(255,170,0,.55) 40%,rgba(255,230,0,.2) 62%,transparent 72%);mix-blend-mode:multiply;animation:vzheat 3.6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes vzheat{0%,100%{transform:scale(.7);opacity:.55}50%{transform:scale(1.1);opacity:1}}
+.viz-fun{display:grid;gap:8px;min-height:130px;align-content:center}
+.viz-fun div{position:relative;display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;font-size:12px;overflow:hidden;isolation:isolate}
+.viz-fun div::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);z-index:-1;border-radius:8px;background:linear-gradient(90deg,#3a55f5,#6d84ff);transform-origin:left;animation:dashw 5s var(--ease) infinite}
+.viz-fun div:nth-child(2)::before{animation-delay:.15s}.viz-fun div:nth-child(3)::before{animation-delay:.3s}.viz-fun div:nth-child(4)::before{animation-delay:.45s;background:linear-gradient(90deg,#1fa85f,#2fd47a)}
+.viz-fun span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viz-pts{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
+.viz-pts li{display:grid;gap:4px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+.viz-pts b{color:var(--fg);font-size:16px}
+@media(prefers-reduced-motion:reduce){.viz *{animation:none!important}.viz-line .ln{stroke-dashoffset:0}.viz-donut .sg{stroke-dasharray:var(--a) calc(100 - var(--a))}}
+/* services page: tiny live chart in the analytics card */
+.svc-spark{width:100%;height:46px;display:block}
+.svc-spark path{stroke-dasharray:1;stroke-dashoffset:1;animation:vzdraw 5s var(--ease) infinite}
+@media(prefers-reduced-motion:reduce){.svc-spark path{animation:none;stroke-dashoffset:0}}
