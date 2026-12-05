@@ -1,0 +1,28 @@
+# Ivia Studio
+
+> Ivia Studio is an India-based studio that designs and codes websites, mobile apps, Shopify and WooCommerce stores, AI chatbots, AI voice agents and WhatsApp bots from scratch. Every site is built SEO and GEO-ready. Its sister company, ivia solutions (https://www.iviasolutions.in/), runs performance marketing.
+
+Contact: connect@iviasolutions.in (projects), support@iviasolutions.in (support), WhatsApp +91 86070 70505.
+
+## Pages
+
+- [Website & App Development Company in India](https://studio.iviasolutions.in/): Ivia Studio builds SEO & GEO-ready websites, apps and Shopify/WooCommerce stores from scratch, adds AI chatbots and WhatsApp bots, and gets you found on Google.
+- [Website, App & Shopify Store Development](https://studio.iviasolutions.in/build): SEO & GEO-ready custom website development, mobile apps, web apps and Shopify or WooCommerce stores, built from scratch. Design, code, hosting, domain and email by one team.
+- [AI Chatbot & AI Integration Services](https://studio.iviasolutions.in/ai): AI chatbots and AI integrations for your website and business: assistants trained on your business that answer customers, book appointments and qualify leads 24/7.
+- [WhatsApp Chatbot & WhatsApp Business API Setup](https://studio.iviasolutions.in/whatsapp): WhatsApp chatbots on the official WhatsApp Business API: answer questions, book slots, take orders and share payment links automatically, 24/7.
+- [Google Business Profile Optimisation & Google Ads](https://studio.iviasolutions.in/growth): Rank higher on Google Maps and local search. We optimise your Google Business Profile for the local map pack and run Google Ads when you want the top spot now.
+- [Our Work: 100+ Websites, Online Stores & Apps](https://studio.iviasolutions.in/work): See 100+ websites, Shopify and WooCommerce stores, web apps and dashboards for clinics, D2C brands, restaurants, real estate, coaching and SaaS.
+- [Get Your Website or App Built](https://studio.iviasolutions.in/contact): Tell us what you are building. Get a plan for your website, app, online store, AI chatbot or WhatsApp bot. Email connect@iviasolutions.in or WhatsApp +91 86070 70505.
+- [Blog: Websites, SEO, WhatsApp Bots & AI Chatbots](https://studio.iviasolutions.in/blog): Practical guides from Ivia Studio on SEO-friendly websites, Shopify and WooCommerce, WhatsApp Business API, AI chatbots and Google Business Profile.
+- [AI Voice Agents for Business Calls](https://studio.iviasolutions.in/voice): AI voice agents that answer and make business calls in English, Hindi and Hinglish: book appointments, qualify leads, send reminders and hand off to your team.
+- [Website Analytics & Tracking Setup: GA4, Search Console, Meta Pixel, Clarity](https://studio.iviasolutions.in/analytics): Every website we build ships with tracking set up properly: GA4, Google Search Console, Meta Pixel and Conversions API, Microsoft Clarity, Tag Manager and call and WhatsApp click tracking.
+- [Services: Websites, Stores, AI, WhatsApp & Google](https://studio.iviasolutions.in/services): Every Ivia Studio service in one place: websites and apps, Shopify and WooCommerce stores, AI chatbots, AI voice agents, WhatsApp bots, Google growth and analytics.
+- [Our Tech Stack: Frontend, Backend, AI, BaaS & Cloud](https://studio.iviasolutions.in/stack): The languages, frameworks and services we build with: React, Next.js, Flutter, Node.js, Python, PostgreSQL, Supabase, Firebase, Claude, Gemini, AWS, Cloudflare and more.
+
+## Guides
+
+- [SEO-Friendly Website Checklist: 20 Things to Check Before Launch](https://studio.iviasolutions.in/blog-seo-friendly-website-checklist): A practical checklist for an SEO-friendly website: speed, mobile, titles, headings, schema, sitemaps, Search Console and the mistakes that quietly stop Google ranking you.
+- [Shopify vs WooCommerce in India: Which Should Your Store Use?](https://studio.iviasolutions.in/blog-shopify-vs-woocommerce): Shopify or WooCommerce for an Indian online store? An honest comparison of setup, control, payments, shipping, apps, SEO and running costs, and which suits which business.
+- [WhatsApp Business App vs WhatsApp Business API: What Is the Difference?](https://studio.iviasolutions.in/blog-whatsapp-business-api-vs-app): The WhatsApp Business App is free and simple. The WhatsApp Business API (Business Platform) adds chatbots, multiple agents, CRM integration and broadcasts at scale. Here is how to choose.
+- [How to Rank Higher on Google Maps: Google Business Profile Guide](https://studio.iviasolutions.in/blog-google-business-profile-ranking): How Google ranks local businesses on Maps: relevance, distance and prominence. A practical guide to categories, reviews, photos, posts and your website.
+- [Does Your Business Need an AI Chatbot? A Practical Guide](https://studio.iviasolutions.in/blog-ai-chatbot-for-website): What an AI chatbot can actually do for a business website: answer questions, book appointments and qualify leads. When it helps, when it does not, and how to set one up safely.
