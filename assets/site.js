@@ -974,6 +974,57 @@ $$('.cta .display').forEach(h => { if (!calm) gsap.fromTo(h, { scale: 1.35, lett
 }
 
 addEventListener('load', () => ScrollTrigger.refresh());
+
+/* ---- fx: process artboard, sticky notes become wireframes, then a built, live, growing site (follows the timeline) ---- */
+{
+  const board = $('.board'), tl = board && $('.tl', board.parentElement);
+  if (board && tl) {
+    const steps = $$('.step', tl), tabs = $$('.b-tabs span', board), cap = $('.b-cap', board);
+    const caps = ['Discover: who visits, what they need, what they should do next', 'Design: wireframes settle the layout before any colour', 'Build: real components, real content, your brand', 'Launch: live on your own domain', 'Grow: we watch the numbers and keep improving it'];
+    let cur = -1, timer = 0;
+    const set = n => { if (n === cur) return; cur = n; for (let k = 1; k <= 5; k++) board.classList.toggle('s' + k, k <= n + 1); tabs.forEach((t, k) => { t.classList.toggle('on', k === n); t.classList.toggle('dn', k < n); }); cap.textContent = caps[n]; };
+    const wide = matchMedia('(min-width:1100px)');
+    const pick = () => { if (!wide.matches) return; const mid = innerHeight * .55; let best = 0; steps.forEach((st, k) => { if (st.getBoundingClientRect().top < mid) best = k; }); set(best); };
+    const cycle = on => { clearInterval(timer); if (on && !wide.matches) timer = setInterval(() => set((cur + 1) % 5), 2400); };
+    set(0); pick();
+    addEventListener('scroll', pick, { passive: true });
+    wide.addEventListener('change', () => { pick(); cycle(true); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => cycle(es[0].isIntersecting), { threshold: .35 }).observe(board);
+  }
+}
+
+/* ---- fx: FAQ answers glide open and closed instead of snapping ---- */
+if (!calm) $$('.faq details').forEach(d => {
+  const s = $('summary', d), a = $('.ans', d); if (!s || !a) return;
+  s.addEventListener('click', e => {
+    e.preventDefault(); if (d.dataset.busy) return; d.dataset.busy = '1';
+    const pb = parseFloat(getComputedStyle(a).paddingBottom) || 0;
+    if (!d.open) {
+      d.open = true; const h = a.offsetHeight; // border-box: height already includes the padding
+      gsap.fromTo(a, { height: 0, paddingBottom: 0, opacity: 0, y: -6 }, { height: h, paddingBottom: pb, opacity: 1, y: 0, duration: .55, ease: 'power3.out', onComplete: () => { gsap.set(a, { clearProps: 'height,paddingBottom,opacity,transform' }); delete d.dataset.busy; } });
+    } else {
+      d.classList.add('shut');
+      gsap.to(a, { height: 0, paddingBottom: 0, opacity: 0, duration: .4, ease: 'power2.in', onComplete: () => { d.open = false; d.classList.remove('shut'); gsap.set(a, { clearProps: 'height,paddingBottom,opacity' }); delete d.dataset.busy; } });
+    }
+  });
+});
+
+/* ---- fx: the project brief fills a meter and ticks each answered field ---- */
+{
+  const f = $('#brief');
+  if (f) {
+    const need = [['#f-name', v => v.length > 1], ['#f-biz', v => v.length > 1], ['#f-contact', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || v.replace(/\D/g, '').length >= 10], ['chips'], ['#f-msg', v => v.length >= 15]];
+    const m = document.createElement('div'); m.className = 'meter'; m.setAttribute('aria-hidden', 'true');
+    m.innerHTML = '<span>Your brief</span><b><i></i></b><em>0 of ' + need.length + '</em>'; f.prepend(m);
+    need.forEach(([q]) => { const el = q[0] === '#' && $(q, f); if (el) el.parentElement.insertAdjacentHTML('beforeend', '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'); });
+    const upd = () => {
+      let n = 0;
+      need.forEach(([q, ok]) => { let good; if (q === 'chips') good = !!$('.chips [aria-pressed="true"]', f); else { const el = $(q, f); good = !!el && ok(el.value.trim()); el && el.parentElement.classList.toggle('ok', good); } if (good) n++; });
+      m.style.setProperty('--p', n / need.length); $('em', m).textContent = n + ' of ' + need.length; m.classList.toggle('full', n === need.length);
+    };
+    f.addEventListener('input', upd); f.addEventListener('click', () => setTimeout(upd, 0)); f.addEventListener('reset', () => setTimeout(upd, 0)); upd();
+  }
+}
 } catch (err) {
   /* if anything in the motion layer fails, never leave the page hidden */
   console.error(err);
