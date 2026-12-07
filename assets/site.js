@@ -164,6 +164,9 @@ function initRoom() {
    WORK: illustrative project previews (swap with real screenshots)
    ===================================================================== */
 const MS = id => `assets/work/${id}.webp`;
+/* hosted MotionSites previews: still poster + the design's own recorded motion, loaded only on hover / when on screen on phones */
+const HG = f => `https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2F${f}.png&w=960&q=80`;
+const R2 = f => `https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/${f}`;
 const LIVE = (f, ext = 'webp') => ({ img: `assets/work/ms-${f}-poster.jpg`, v: `assets/work/ms-${f}.${ext}` });
 const WORK = [
   // these carry the design's real recorded motion; hover (or scrolling past on a phone) plays it
@@ -176,6 +179,29 @@ const WORK = [
   { n: 'Bloom Portfolio', c: 'Photographer portfolio', k: 'web', ...LIVE('creative-portfolio') },
   { n: 'Alwayzz', c: 'Design subscription site', k: 'web', ...LIVE('subscription-agency', 'mp4') },
   { n: 'Script', c: 'SaaS landing page', k: 'dash', ...LIVE('workflow-saas') },
+  { n: 'Neural', c: 'Digital product agency site', k: 'web', img: HG('hf_20260912_140639_4f1072b9-57a1-42bf-84bd-17869f8a569a'), v: R2('designs/neural-pathway-vidoe.mp4') },
+  { n: 'Halion', c: 'AI wearable launch site', k: 'web', img: HG('hf_20260917_040913_b5e991c8-ab32-4fb0-ba03-82b75f7ca15c'), v: R2('aaaf/braintechArea.mp4') },
+  { n: 'Systema', c: 'AI data platform', k: 'dash', img: HG('hf_20260812_070451_0998dbed-6181-441d-8802-283bf47c4f29'), v: R2('a/systemaflower.mp4') },
+  { n: 'Synthora', c: 'AI SaaS landing page', k: 'web', img: HG('hf_20261023_011054_3f67c6dd-62d6-40ea-91a2-716fd2df639a'), v: R2('aaaf/synthora-hero.mp4') },
+  { n: 'Velaris', c: 'Cybersecurity website', k: 'web', img: HG('hf_20261028_013540_e274146a-4c32-4bf5-9e43-b69a8c7641f6'), v: R2('aaaf/velaris-hero.mp4') },
+  { n: 'Strata AI', c: 'AI data platform', k: 'dash', img: HG('hf_20261020_063925_e6d9d4c2-fed4-4e61-9610-78bddd782c4a'), v: R2('aaaf/strata-hero.mp4') },
+  { n: 'Vela', c: 'Data infrastructure SaaS', k: 'dash', img: HG('hf_20260827_234915_71c083b2-24c8-497e-88ca-cb1627316b11'), v: R2('designs/vela_ui_data_platform.mp4') },
+  { n: 'Dev Helpers', c: 'Remote dev agency site', k: 'web', img: HG('hf_20260724_034105_16e3c543-1eaa-4584-9692-6e186d6a51b1'), v: R2('a/remotedevteamArea.mp4') },
+  { n: 'KineticForge', c: 'Digital studio website', k: 'web', img: HG('hf_20260715_015536_ff3d2b0a-1c31-4afd-92bf-29b25c8e033c'), v: R2('uploaded/Product-Studio.mp4') },
+  { n: 'Sentinel', c: 'AI security platform', k: 'web', img: HG('hf_20260726_022105_0c843020-7d84-48a3-904d-0a5c00ac3f70'), v: R2('a/Sentinel.mp4') },
+  { n: 'Vante', c: 'Studio portfolio', k: 'web', img: HG('hf_20261101_054911_1a9c58cf-98a9-48a6-b438-bd78b9e58839'), v: R2('aaaf/vante-ribbon-hero.mp4') },
+  { n: 'Vectrus Energy', c: 'Energy company website', k: 'web', img: HG('hf_20260823_184819_56e1b3c6-fb91-426e-a22f-ba9375448e1f'), v: R2('a/%20%20%20%20Vectrus%20Energynew.mp4') },
+  { n: 'Tide', c: 'Enterprise AI website', k: 'web', img: HG('hf_20261028_001408_312cbed5-29f8-4ac2-a1cb-1df027bc55e1'), v: R2('aaaf/tide-engraving-footer.mp4') },
+  { n: 'Constellation', c: 'Developer tool site', k: 'app', img: HG('hf_20260826_192848_1f8079fa-f99c-4860-ad1d-ce42919fd7fb'), v: R2('designs/mistveil_developer_tools.mp4') },
+  { n: 'Stratum', c: 'Real-estate developer site', k: 'web', img: HG('hf_20260929_080114_067e2a77-6596-4635-906e-b00a55a20f4a'), v: R2('aaaf/ibCJ6vtSfiGj1Pto5Xn3ug.mp4') },
+  { n: 'Aethera', c: 'AI lending software site', k: 'web', img: HG('hf_20260715_114738_f78cebe7-567f-4b8a-86aa-dd6f46a90c1c'), v: R2('a/postithandsgodArea.mp4') },
+  { n: 'Riverine', c: 'Climate tech website', k: 'web', img: HG('hf_20261005_201759_8c1d0588-77d9-473f-8e20-5dd58718149a'), v: R2('designs/Riverine-Climate-Technology.mp4') },
+  { n: 'Vantix', c: 'Branding agency website', k: 'web', img: HG('hf_20261023_000227_9fc61b0c-3a8c-4c72-a032-a0094906c7e0'), v: R2('aaaf/vantix-footer.mp4') },
+  { n: 'Echoid', c: 'Voice-ID web app', k: 'app', img: HG('hf_20260807_021301_8daf3f52-acef-462d-b14c-0aaca9747f87'), v: R2('a/signalIDD.mp4') },
+  { n: 'Boomerang', c: 'Fintech AI platform', k: 'web', img: HG('hf_20260728_010206_b46e783a-6863-45fd-a368-cfe279be6998'), v: R2('a/trustflowginArea.mp4') },
+  { n: 'Nimbus Grid', c: 'Cloud console site', k: 'dash', img: R2('hero%20sections/animated%20(63).webp'), v: R2('hero%20sections/animated%20(63).webp') },
+  { n: 'Neo Museum', c: 'Museum website', k: 'web', img: R2('hero%20sections/animated%20(75).webp'), v: R2('hero%20sections/animated%20(75).webp') },
+  { n: 'EnginTech', c: 'Propulsion tech website', k: 'web', img: R2('animated%20(37).webp'), v: R2('animated%20(37).webp') },
   { n: 'Orvante', c: 'Agency website', k: 'web', img: MS('hf_20261027_053930_87ab1421-7fc4-4597-a7ae-7039d2527f8b') },
   { n: 'Aperture Row', c: 'Camera store · Shopify', k: 'shop', img: MS('hf_20261123_104457_c0ea8833-256a-4b48-a20c-e9f4ae620faf') },
   { n: 'Penthouse Rain', c: 'Real-estate website', k: 'web', img: MS('hf_20261117_065919_b459fd24-ef98-4ef4-b6cd-68f1bfe1b10c') },
