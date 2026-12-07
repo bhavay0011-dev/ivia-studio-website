@@ -81,12 +81,12 @@ ${useLoader ? '<div id="loader" aria-hidden="true"><div class="lc"><img src="ass
 <div id="cur" aria-hidden="true"></div><div id="ring" aria-hidden="true"><span></span></div><div id="prog" aria-hidden="true"></div>
 <header class="nav">
   <a class="logo" href="./" aria-label="Ivia Studio home" data-label="ivia studio">${LOGO}</a>
-  <nav aria-label="Main"><ul>${LINKS.map(([h, t, k]) => `<li><a href="${h}" class="${k === page || (k === 'svc' && SVC_PAGES.includes(page)) ? 'on' : ''}"${k === 'svc' ? ' data-mega aria-haspopup="true" aria-expanded="false"' : ''}>${k === 'work' ? 'Work' : t}</a></li>`).join('')}<li><a class="sister" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><i class="sd" aria-hidden="true"></i>Marketing<b aria-hidden="true">&#8599;</b></a></li></ul></nav>
+  <nav aria-label="Main"><ul>${LINKS.map(([h, t, k]) => `<li><a href="${h}" class="${k === page || (k === 'svc' && SVC_PAGES.includes(page)) ? 'on' : ''}"${k === 'svc' ? ' data-mega aria-haspopup="true" aria-expanded="false"' : ''}>${k === 'work' ? 'Work' : t}</a></li>`).join('')}<li><a class="sister" href="https://marketing.iviasolutions.in/" target="_blank" rel="noopener"><i class="sd" aria-hidden="true"></i>Marketing<b aria-hidden="true">&#8599;</b></a></li></ul></nav>
   <div class="nav-r"><a class="nav-cta" href="contact">Start a project</a>
-  <a class="sister-m" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><i class="sd" aria-hidden="true"></i>Marketing</a>
+  <a class="sister-m" href="https://marketing.iviasolutions.in/" target="_blank" rel="noopener"><i class="sd" aria-hidden="true"></i>Marketing</a>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span class="mlbl">Menu</span><span class="bars"><b></b><b></b></span></button></div>
 </header>
-<div id="overlay" aria-hidden="true"><div class="ov-main"><ul>${LINKS.map(([h, t, k]) => `<li><a class="big ${k === page || (k === 'svc' && SVC_PAGES.includes(page)) ? 'on' : ''}" href="${h}"><span class="t">${t}</span></a></li>`).join('')}<li><a class="big sister" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><span class="t">Marketing</span><sup>&#8599;</sup></a></li></ul>
+<div id="overlay" aria-hidden="true"><div class="ov-main"><ul>${LINKS.map(([h, t, k]) => `<li><a class="big ${k === page || (k === 'svc' && SVC_PAGES.includes(page)) ? 'on' : ''}" href="${h}"><span class="t">${t}</span></a></li>`).join('')}<li><a class="big sister" href="https://marketing.iviasolutions.in/" target="_blank" rel="noopener"><span class="t">Marketing</span><sup>&#8599;</sup></a></li><li><a class="big sister tc" href="https://tech.iviasolutions.in/" target="_blank" rel="noopener"><span class="t">Software &amp; AI</span><sup>&#8599;</sup></a></li><li><a class="big sister gp" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><span class="t">IVIA group</span><sup>&#8599;</sup></a></li></ul>
 <div class="ov-foot"><span>${esc(CONFIG.email)}</span><a href="${waHref()}" target="_blank" rel="noopener">WhatsApp ↗</a><span>${esc(CONFIG.place)}</span></div></div>
 <div class="ov-svc"><small>Our services</small><div class="ov-grid">${SVCS.map(([h, t, d, ic]) => `<a href="${h}" class="${h === page ? 'on' : ''}"><span class="ico">${svg(ic)}</span><span><b>${t}</b><em>${d}</em></span></a>`).join('')}</div></div></div>
 <div id="mega" aria-hidden="true"><div class="mg-in"><div class="mg-grid">${SVCS.map(([h, t, d, ic]) => `<a class="mg-i" href="${h}"><span class="ico">${svg(ic)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}</div>
@@ -97,16 +97,16 @@ if (foot) foot.innerHTML = `<div class="wrap">
 <div class="fcols"><div><a class="logo" href="./">${LOGO}</a>
 <p class="muted" style="margin-top:18px;max-width:36ch">100+ websites and apps built from scratch, AI and voice agents that work for you, WhatsApp bots that answer for you, and Google visibility that brings customers in.</p></div>
 <div><h4>Build</h4><a href="work">Our Work</a><a href="build">Websites & Apps</a><a href="build#stores">Shopify & WooCommerce</a><a href="build#scope">Hosting & Domain</a><a href="stack">Tech Stack</a></div>
-<div><h4>Automate & Grow</h4><a href="ai">AI Integrations</a><a href="voice">AI Voice Agents</a><a href="whatsapp">WhatsApp Bots</a><a href="analytics">Analytics & Tracking</a><a href="growth">Google Business & Ads</a><a href="https://www.iviasolutions.in/" target="_blank" rel="noopener">Marketing &#8599;</a></div>
+<div><h4>Automate & Grow</h4><a href="ai">AI Integrations</a><a href="voice">AI Voice Agents</a><a href="whatsapp">WhatsApp Bots</a><a href="analytics">Analytics & Tracking</a><a href="growth">Google Business & Ads</a><a href="https://marketing.iviasolutions.in/" target="_blank" rel="noopener">Marketing &#8599;</a><a href="https://tech.iviasolutions.in/" target="_blank" rel="noopener">Software &amp; AI &#8599;</a><a href="https://www.iviasolutions.in/" target="_blank" rel="noopener">IVIA group &#8599;</a></div>
 <div><h4>Talk to us</h4><a href="contact">Project form</a><a href="blog">Blog</a><a href="${waHref()}" target="_blank" rel="noopener">WhatsApp ↗</a><span class="muted" style="display:block;padding:5px 0">${esc(CONFIG.email)}</span><a href="mailto:${esc(CONFIG.support)}">Support: ${esc(CONFIG.support)}</a></div></div>
 <div class="bigword" aria-hidden="true">${'ivia studio'.split('').map((c, i) => `<span${i > 4 ? ' class="grad"' : ''}>${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</div>
-<div class="fbot"><span>© ${new Date().getFullYear()} Ivia Studio · ${esc(CONFIG.place)}</span><span>A sister studio of ivia solutions.</span></div></div>`;
+<div class="fbot"><span>© ${new Date().getFullYear()} Ivia Studio · ${esc(CONFIG.place)}</span><span>A sister studio of ivia marketing.</span></div></div>`;
 $$('[data-ic]').forEach(e => e.innerHTML = svg(e.dataset.ic));
 $$('[data-wa]').forEach(a => a.href = waHref(a.dataset.wa));
 $$('[data-email]').forEach(e => e.textContent = CONFIG.email);
 
 
-/* buttons: rolling label + directional fill (ivia solutions style) */
+/* buttons: rolling label + directional fill (ivia marketing style) */
 $$('.btn').forEach(b => {
   if ($('.lbl', b)) return;
   const t = b.textContent.replace(/\s+/g, ' ').trim() + (b.classList.contains('noarrow') ? '' : (b.getAttribute('href') || '').startsWith('#') ? ' ↓' : ' ↗');

@@ -1,5 +1,5 @@
 /* =====================================================================
-   ivia studio — website chat assistant (Ivvy), adapted from the ivia solutions site
+   ivia studio — website chat assistant (Ivvy), adapted from the ivia marketing site
 
    HOW IT WORKS
    • Out of the box it answers from ivia's own knowledge base (chat-kb.js):
@@ -24,7 +24,7 @@ var IVIA_CHAT = {
   var C = IVIA_CHAT, D = document, W = window;
   if (W.__ivc) return; W.__ivc = 1;
   var SRC = (D.currentScript && D.currentScript.src) || 'assets/ivvy.js';
-  var KB_URL = SRC.replace(/ivvy\.js(\?.*)?$/, 'ivvy-kb.js') + '?v=5';
+  var KB_URL = SRC.replace(/ivvy\.js(\?.*)?$/, 'ivvy-kb.js') + '?v=6';
 
   function start() {
   var body = D.body;
@@ -40,10 +40,10 @@ var IVIA_CHAT = {
   var HK = 'ivc_hist_' + persona;
 
   var PERS = {
-    ivia: { name: 'Ivvy <em>by ivia solutions</em>', short: 'Ivvy', av: '<span class="eyes"><i></i><i></i></span>', avc: '',
+    ivia: { name: 'Ivvy <em>by ivia marketing</em>', short: 'Ivvy', av: '<span class="eyes"><i></i><i></i></span>', avc: '',
       hello: "Hi! I'm **Ivvy**, Ivia Studio's assistant. Ask me about websites, apps, Shopify and WooCommerce stores, AI assistants, WhatsApp bots or Google growth, or tell me what you want to build.",
       ph: 'Ask Ivvy about websites, stores, AI…', tip: "Hi, I'm Ivvy 👋 Planning a website, store or app? Ask me." },
-    bidvista: { name: 'Ivvy <em>by ivia solutions</em>', short: 'Ivvy', av: '<span class="eyes"><i></i><i></i></span>', avc: '',
+    bidvista: { name: 'Ivvy <em>by ivia marketing</em>', short: 'Ivvy', av: '<span class="eyes"><i></i><i></i></span>', avc: '',
       hello: "Hi! I'm **Ivvy**, ivia's assistant. On this page I can tell you about Bidvista, explain ACOS, TACOS and bids, run the bid formulas for you, or add you to early access.",
       ph: 'Ask Ivvy about Bidvista, ACOS, bids…', tip: "Hi, I'm Ivvy 👋 Ask me about Bidvista or your Amazon numbers." }
   };
@@ -205,7 +205,7 @@ var IVIA_CHAT = {
     if (wantsCpc) {
       if (price != null && acos != null && cvr != null) {
         var cpc = acos / 100 * cvr / 100 * price;
-        return { id: 'calc_tcpc', t: 'Target CPC = Target ACOS × conversion rate × price\n[[' + acos + '% × ' + cvr + '% × ' + inr(price) + ' = ' + inr(r2(cpc), 2) + ']]\nBid around **' + inr(r2(cpc), 2) + '** per click. If your current bid is higher, you are paying for clicks the margin can\'t support. Try the full calculator on the [Bidvista page](https://www.iviasolutions.in/bidvista).', chips: ['What is a good ACOS?', 'Breakeven ACOS?', persona === 'bidvista' ? 'lead:Join early access' : 'lead:Get a free audit'] };
+        return { id: 'calc_tcpc', t: 'Target CPC = Target ACOS × conversion rate × price\n[[' + acos + '% × ' + cvr + '% × ' + inr(price) + ' = ' + inr(r2(cpc), 2) + ']]\nBid around **' + inr(r2(cpc), 2) + '** per click. If your current bid is higher, you are paying for clicks the margin can\'t support. Try the full calculator on the [Bidvista page](https://marketing.iviasolutions.in/bidvista).', chips: ['What is a good ACOS?', 'Breakeven ACOS?', persona === 'bidvista' ? 'lead:Join early access' : 'lead:Get a free audit'] };
       }
       var miss = []; if (price == null) miss.push('**price**'); if (acos == null) miss.push('**target ACOS**'); if (cvr == null) miss.push('**conversion rate**');
       return { id: 'calc_tcpc_ask', t: 'Happy to work it out. The formula is **Target ACOS × conversion rate × price**. I still need your ' + miss.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.\nFor example: *price 999, ACOS 30%, CVR 10%*.', chips: ['Price 999, ACOS 30%, CVR 10%', 'What is CVR?'] };

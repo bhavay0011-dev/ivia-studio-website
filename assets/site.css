@@ -983,3 +983,9 @@ h2.t{margin-bottom:28px}
 .stk{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
 .tk img{object-fit:contain}.tk span{min-width:0}
 @media(max-width:760px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}.tk{gap:8px;padding:11px 8px;font-size:13.5px}}
+
+/* sister companies in the menu: Tech in blue, the group hub in porcelain */
+#overlay a.big.sister.tc .t{background:linear-gradient(90deg,#8ec5ff,#5b8cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#overlay a.big.sister.gp .t{background:linear-gradient(90deg,#f1f0ec,#a9acb3);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* decorative layers (grain, beam, floor, marquee) must never make the page scroll sideways */
+html{overflow-x:clip}
