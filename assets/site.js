@@ -12,7 +12,8 @@ const CONFIG = { email: 'connect@iviasolutions.in', support: 'support@iviasoluti
 
 const touch = matchMedia('(hover: none)').matches;
 const small = innerWidth < 760;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Reduce Motion (also switched on by Android battery saver): skip big movement (parallax, spin, smooth scroll), keep fades and small loops */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* phones: fewer 3D layers so mobile Safari does not run out of memory and reload */
 const lite = touch || small;
 if (lite) document.documentElement.classList.add('lite');
@@ -71,7 +72,7 @@ const SVCS = [['build', 'Websites & Apps', 'Built from scratch, fast', 'layout']
 const SVC_PAGES = ['services', 'build', 'ai', 'voice', 'whatsapp', 'growth', 'analytics', 'stack'];
 const waHref = txt => { const d = CONFIG.whatsapp.replace(/\D/g, ''); return `https://wa.me/${d.length > 7 ? d : ''}?text=${encodeURIComponent(txt || 'Hi Ivia Studio, I want to talk about a project.')}`; };
 let seen = false; try { seen = sessionStorage.getItem('ivst_seen') === '1'; sessionStorage.setItem('ivst_seen', '1'); } catch (e) {}
-const useLoader = page === 'home' && !seen && !reduce;
+const useLoader = page === 'home' && !seen;
 const LOGO = '<img class="bone" src="assets/logo.png" alt="ivia" width="58" height="36"><img class="ink" src="assets/logo-ink.png" alt="" aria-hidden="true" width="58" height="36"><small>studio</small>';
 document.body.insertAdjacentHTML('afterbegin', `
 <div class="skyfb" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
@@ -140,7 +141,7 @@ function initRoom() {
     `<div class="tv-p" style="--x:${p[0]}%;--y:${p[1]}%;--w:${p[2]}vw;--d:${(p[3] / 900).toFixed(2)};--z:${-p[3]}px"><div class="tv flick" style="--ry:${p[4]}deg;--fd2:${(i * 1.7).toFixed(1)}s">${mockHTML(WORK[(i * 5) % WORK.length], true)}</div></div>`).join('')}</div><div class="dust"></div><div class="vig"></div>`;
   host.prepend(room.el);
   room.tvs = $$('.tv-p', room.el).map((el, i) => ({ el, z: -POS[i][3] }));
-  if (reduce) return;
+  if (calm) return;
   let sx = 0, sy = 0;
   (function loop() {
     requestAnimationFrame(loop);
@@ -235,12 +236,12 @@ function initWork() {
     const up = () => { drag = false; }; stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
     stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') vel -= 3; if (e.key === 'ArrowRight') vel += 3; });
     (function spin() {
-      requestAnimationFrame(spin); if (!inView || reduce) return;
+      requestAnimationFrame(spin); if (!inView || calm) return;
       if (!drag) { vel += ((scrollVelRef() * .004 + .12) - vel) * .03; ang += vel; }
       ring.style.transform = `translateZ(${-R}px) rotateX(-6deg) rotateY(${ang}deg)`;
       items.forEach((it, i) => { const a = ((i * 360 / N + ang) % 360 + 360) % 360, f = Math.cos(a * Math.PI / 180); it.style.visibility = f < -.05 ? 'hidden' : 'visible'; it.style.opacity = clamp(f * 1.6, 0, 1).toFixed(2); });
     })();
-    if (reduce) { ring.style.transform = `translateZ(${-R}px) rotateX(-6deg)`; items.forEach((it, i) => { const f = Math.cos(i * 2 * Math.PI / N); it.style.visibility = f < -.05 ? 'hidden' : 'visible'; it.style.opacity = clamp(f * 1.6, 0, 1); }); }
+    if (calm) { ring.style.transform = `translateZ(${-R}px) rotateX(-6deg)`; items.forEach((it, i) => { const f = Math.cos(i * 2 * Math.PI / N); it.style.visibility = f < -.05 ? 'hidden' : 'visible'; it.style.opacity = clamp(f * 1.6, 0, 1); }); }
   }
   /* grid + filters on the work page */
   const grid = $('.wgrid');
@@ -296,7 +297,7 @@ function splitWords(el) {
 }
 const SCR = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%₹×#';
 function scramble(el, final, dur = 600) {
-  if (!el) return; final = final ?? el.dataset.final ?? el.textContent; el.dataset.final = final;
+  if (!el) return; if (final == null) final = el.dataset.final == null ? el.textContent : el.dataset.final; el.dataset.final = final;
   const start = performance.now();
   (function f(n) { const p = Math.min((n - start) / dur, 1); let s = ''; for (let i = 0; i < final.length; i++) s += (i < p * final.length || final[i] === ' ') ? final[i] : SCR[Math.floor(Math.random() * SCR.length)]; el.textContent = s; if (p < 1) requestAnimationFrame(f); })(start);
 }
@@ -320,8 +321,7 @@ function initDemos() {
   };
   async function typeCode(pre, src, token) {
     const term = pre.dataset.type === 'term';
-    if (reduce) { pre.innerHTML = hl(src); return; }
-    let shown = '';
+        let shown = '';
     for (const line of src.split('\n')) {
       if (pre._tok !== token) return;
       if (!term || line.startsWith('$')) {
@@ -356,9 +356,9 @@ function initDemos() {
         body.innerHTML = '';
         for (const m of script) {
           if (!vis) break;
-          if (m.r === 'u' && input) { for (let i = 1; i <= m.t.length; i++) { input.textContent = m.t.slice(0, i); await sleep(reduce ? 0 : 26); } await sleep(250); input.textContent = ph; }
-          else if (m.r === 'b') { const d = document.createElement('div'); d.className = 'msg b dots'; d.innerHTML = '<i></i><i></i><i></i>'; body.appendChild(d); await sleep(reduce ? 0 : 900 + Math.min(1400, m.t.length * 12)); d.remove(); }
-          add(m); await sleep(reduce ? 300 : 900);
+          if (m.r === 'u' && input) { for (let i = 1; i <= m.t.length; i++) { input.textContent = m.t.slice(0, i); await sleep(26); } await sleep(250); input.textContent = ph; }
+          else if (m.r === 'b') { const d = document.createElement('div'); d.className = 'msg b dots'; d.innerHTML = '<i></i><i></i><i></i>'; body.appendChild(d); await sleep(900 + Math.min(1400, m.t.length * 12)); d.remove(); }
+          add(m); await sleep(900);
         }
         await sleep(4200);
       }
@@ -381,7 +381,7 @@ function initDemos() {
       if (running) return; running = true;
       while (vis) {
         const you = $('.biz.you', list); you.classList.remove('top'); flip(() => list.appendChild(you)); renum(); await sleep(1300);
-        while (vis && you.previousElementSibling) { flip(() => list.insertBefore(you, you.previousElementSibling)); renum(); await sleep(reduce ? 200 : 760); }
+        while (vis && you.previousElementSibling) { flip(() => list.insertBefore(you, you.previousElementSibling)); renum(); await sleep(760); }
         you.classList.add('top'); await sleep(3600);
       }
       running = false;
@@ -393,7 +393,7 @@ function initDemos() {
     const q = $('.q', s), res = $$('.res', s), text = s.dataset.q; let vis = false, running = false;
     const run = async () => {
       if (running) return; running = true;
-      while (vis) { res.forEach(r => r.classList.remove('show')); q.textContent = ''; for (let i = 1; i <= text.length; i++) { q.textContent = text.slice(0, i); await sleep(reduce ? 0 : 55); } await sleep(400); for (const r of res) { r.classList.add('show'); await sleep(320); } await sleep(4500); }
+      while (vis) { res.forEach(r => r.classList.remove('show')); q.textContent = ''; for (let i = 1; i <= text.length; i++) { q.textContent = text.slice(0, i); await sleep(55); } await sleep(400); for (const r of res) { r.classList.add('show'); await sleep(320); } await sleep(4500); }
       running = false;
     };
     whenVisible(s, () => { vis = true; run(); }, () => { vis = false; });
@@ -418,7 +418,7 @@ function initDemos() {
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('f-contact'))) fd.append('email', v('f-contact'));
       fd.append('services', svc.join(', ') || 'Not sure yet'); fd.append('page', location.pathname);
       fetch('https://ivia-chat.bhavay0011.workers.dev/lead', { method: 'POST', body: fd, headers: { Accept: 'application/json' } }).catch(() => {});
-      window.ivTrack && ivTrack('generate_lead', { method: 'project_brief', service: svc.join(', ') || undefined }); done.classList.add('show'); done.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      window.ivTrack && ivTrack('generate_lead', { method: 'project_brief', service: svc.join(', ') || undefined }); done.classList.add('show'); done.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
     });
     const cp = $('.copy-brief');
     cp && cp.addEventListener('click', async () => { const l = $('.lbl span', cp) || cp; try { await navigator.clipboard.writeText($('.done pre').textContent); l.textContent = 'Copied'; } catch (e) { l.textContent = 'Select the text to copy'; } setTimeout(() => l.textContent = 'Copy message ↗', 2200); });
@@ -462,7 +462,7 @@ function initTunnel() {
     cards.forEach(c => { c.el.style.width = (side - 14) + 'px'; c.el.style.height = (D - 22) + 'px'; c.el.style.marginLeft = -(side - 14) / 2 + 'px'; c.el.style.marginTop = -(D - 22) / 2 + 'px'; });
   };
   layout(); addEventListener('resize', layout);
-  if (reduce) return;
+  if (calm) return;
   let smx = 0, smy = 0;
   const NEAR = 420;
   const frame = () => {
@@ -497,8 +497,7 @@ function initRotator() {
     let i = 0;
     const fit = () => { r.style.width = ws[i].offsetWidth + 'px'; };
     r.style.transition = 'width .6s cubic-bezier(.19,1,.22,1)'; fit(); addEventListener('resize', fit);
-    if (reduce) return;
-    setInterval(() => {
+        setInterval(() => {
       const a = ws[i]; i = (i + 1) % ws.length; const b = ws[i];
       a.animate([{ transform: 'none', opacity: 1, filter: 'blur(0)' }, { transform: 'translateY(-100%)', opacity: 0, filter: 'blur(8px)' }], { duration: 650, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
       b.animate([{ transform: 'translateY(100%)', opacity: 0, filter: 'blur(8px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], { duration: 750, easing: 'cubic-bezier(.19,1,.22,1)', fill: 'forwards', delay: 120 });
@@ -562,7 +561,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* smooth scroll */
 let lenis = null;
-if (typeof Lenis !== 'undefined' && !reduce && !lite) {
+if (typeof Lenis !== 'undefined' && !calm && !lite) {
   lenis = new Lenis({ lerp: .085 });
   lenis.on('scroll', e => { ScrollTrigger.update(); scrollVel = e.velocity * 60; });
   gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
@@ -647,8 +646,7 @@ if (mega && mLink && !touch) {
   const mShow = () => {
     clearTimeout(mt); if (mOn || menuOpen) return; mOn = true;
     mega.classList.add('on'); mega.setAttribute('aria-hidden', 'false'); mLink.setAttribute('aria-expanded', 'true');
-    if (reduce) return;
-    gsap.killTweensOf(mega);
+        gsap.killTweensOf(mega);
     gsap.fromTo(mega, { opacity: 0, y: -14, clipPath: 'inset(0% 0% 100% 0% round 26px)' }, { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 26px)', duration: .6, ease: 'expo.out' });
     gsap.fromTo(mItems, { y: 18, opacity: 0 }, { y: 0, opacity: 1, stagger: .03, duration: .6, ease: 'expo.out', delay: .05 });
   };
@@ -657,7 +655,7 @@ if (mega && mLink && !touch) {
     mt = setTimeout(() => {
       if (!mOn) return; mOn = false; mLink.setAttribute('aria-expanded', 'false');
       const done = () => { if (!mOn) { mega.classList.remove('on'); mega.setAttribute('aria-hidden', 'true'); } };
-      reduce ? done() : gsap.to(mega, { opacity: 0, y: -10, duration: .25, ease: 'power2.in', onComplete: done });
+      gsap.to(mega, { opacity: 0, y: -10, duration: .25, ease: 'power2.in', onComplete: done });
     }, now === true ? 0 : 170);
   };
   [mLink, mega].forEach(el => { el.addEventListener('mouseenter', mShow); el.addEventListener('mouseleave', mHide); });
@@ -667,7 +665,7 @@ if (mega && mLink && !touch) {
   addEventListener('keydown', e => { if (e.key === 'Escape' && mOn) { mHide(true); mLink.focus(); } });
   addEventListener('scroll', () => { if (mOn && !mega.matches(':hover')) mHide(true); }, { passive: true });
   mega.addEventListener('click', e => { if (e.target.closest('a')) mHide(true); });
-  if (!reduce) $$('.mg-i', mega).forEach(a => a.addEventListener('mouseenter', () => { const i = $('.ico', a); i && gsap.fromTo(i, { rotate: -25, scale: .7 }, { rotate: 0, scale: 1, duration: .6, ease: 'back.out(3)' }); }));
+  $$('.mg-i', mega).forEach(a => a.addEventListener('mouseenter', () => { const i = $('.ico', a); i && gsap.fromTo(i, { rotate: -25, scale: .7 }, { rotate: 0, scale: 1, duration: .6, ease: 'back.out(3)' }); }));
 }
 addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
@@ -683,7 +681,7 @@ if (!touch) $$('.mag').forEach(b => {
   b.addEventListener('mouseleave', () => gsap.to(b, { x: 0, y: 0, duration: .9, ease: 'elastic.out(1,.35)' }));
 });
 $$('.card').forEach(c => {
-  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px'); if (!reduce && c.hasAttribute('data-tilt')) gsap.to(c, { rotateX: (y / r.height - .5) * -10, rotateY: (x / r.width - .5) * 10, transformPerspective: 900, duration: .5, ease: 'power3' }); });
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px'); if (c.hasAttribute('data-tilt')) gsap.to(c, { rotateX: (y / r.height - .5) * -10, rotateY: (x / r.width - .5) * 10, transformPerspective: 900, duration: .5, ease: 'power3' }); });
   c.addEventListener('pointerleave', () => gsap.to(c, { rotateX: 0, rotateY: 0, duration: .8, ease: 'elastic.out(1,.4)' }));
 });
 
@@ -754,7 +752,7 @@ $$('[data-reveal]').forEach(el => { if (el.closest('.hero,.skyhero')) return; gs
 $$('[data-count]').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => countTo(el) }));
 $$('.step').forEach(s => ScrollTrigger.create({ trigger: s, start: 'top 70%', onEnter: () => s.classList.add('in') }));
 /* sub-page hero: words drift up and soften as you leave */
-if ($('.hero') && heroH && !reduce) gsap.fromTo(heroH, { y: 0, opacity: 1 }, { y: -60, opacity: .15, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: '35% top', end: 'bottom top', scrub: 1 } });
+if ($('.hero') && heroH && !calm) gsap.fromTo(heroH, { y: 0, opacity: 1 }, { y: -60, opacity: .15, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: '35% top', end: 'bottom top', scrub: 1 } });
 /* stacking service cards: each one sinks back as the next slides over it */
 const sc = $$('.scards .panel');
 if (innerWidth > 900) sc.forEach((p, i) => { if (i === sc.length - 1) return; gsap.to(p, { scale: .94, ease: 'none', scrollTrigger: { trigger: sc[i + 1], start: 'top 85%', end: 'top 120px', scrub: 1.2 } }); });
@@ -763,31 +761,31 @@ const bw = $$('.bigword span');
 if (bw.length) gsap.fromTo(bw, { yPercent: 100, y: 0, opacity: 0 }, { yPercent: 0, y: 0, opacity: 1, stagger: .04, duration: 1, ease: 'expo.out', clearProps: 'transform', onComplete: () => $('.bigword').classList.add('in'), scrollTrigger: { trigger: '.bigword', start: 'top 98%' } });
 /* ---- fx: screens power on like a CRT ---- */
 const tvIn = $$('.room .tv');
-if (tvIn.length && !reduce) {
+if (tvIn.length) {
   gsap.set(tvIn, { scaleY: .006, scaleX: .4, opacity: 0 });
   intro.to(tvIn, { opacity: 1, scaleX: 1, duration: .25, ease: 'power2.out', stagger: { each: .07, from: 'random' } }, '-=1.1')
     .to(tvIn, { scaleY: 1, duration: .8, ease: 'expo.out', stagger: { each: .07, from: 'random' }, clearProps: 'transform,opacity' }, '<.12');
 }
 /* ---- fx: hero service chips pop in after the headline ---- */
-if ($('.svc-chips') && !reduce) intro.from('.svc-chips li', { y: 18, opacity: 0, stagger: .07, duration: .8, ease: 'power3.out' }, '-=.9');
+if ($('.svc-chips')) intro.from('.svc-chips li', { y: 18, opacity: 0, stagger: .07, duration: .8, ease: 'power3.out' }, '-=.9');
 /* ---- fx: every product visual switches on as it scrolls in ---- */
 $$('.term, .stack-vis, .wgrid .wcard, .phone, .browser, .chat, .demo, .mapcard, .serp, .bmock, .embed').forEach(el => {
-  if (reduce || el.closest('.hero,.skyhero,.ring')) return;
+  if (el.closest('.hero,.skyhero,.ring')) return;
   if (lite) { gsap.from(el, { opacity: 0, y: 30, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }); return; }
   gsap.fromTo(el, { clipPath: 'inset(49.5% 0% 49.5% 0%)', filter: 'brightness(4) saturate(0)' },
     { clipPath: 'inset(0% 0% 0% 0%)', filter: 'brightness(1) saturate(1)', duration: 1.15, ease: 'expo.inOut', clearProps: 'clipPath,filter',
       scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
 });
-if (!reduce) $$('.panel .vis').forEach(el => { if (el.closest('.hero,.skyhero')) return; gsap.from(el, { opacity: 0, y: 40, scale: .97, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); });
+$$('.panel .vis').forEach(el => { if (el.closest('.hero,.skyhero')) return; gsap.from(el, { opacity: 0, y: 40, scale: .97, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); });
 /* ---- fx: the ring of work glides in from depth ---- */
 const rs = $('.ring-stage');
-if (rs && !reduce) gsap.fromTo(rs, { scale: .7, opacity: 0, rotateX: 30, filter: 'blur(8px)' }, { scale: 1, opacity: 1, rotateX: 0, filter: 'blur(0px)', duration: 1.6, ease: 'expo.out', clearProps: 'filter', scrollTrigger: { trigger: rs, start: 'top 85%', once: true } });
+if (rs) gsap.fromTo(rs, { scale: .7, opacity: 0, rotateX: 30, filter: 'blur(8px)' }, { scale: 1, opacity: 1, rotateX: 0, filter: 'blur(0px)', duration: 1.6, ease: 'expo.out', clearProps: 'filter', scrollTrigger: { trigger: rs, start: 'top 85%', once: true } });
 /* ---- fx: home hero, the room brightens and the stage light swings as the camera moves ---- */
 const shp = $('.skyhero-pin');
-if (shp && !reduce) gsap.to('.room .beam', { rotate: 8, opacity: .35, ease: 'none', scrollTrigger: { trigger: '.skyhero', start: 'top top', end: 'bottom bottom', scrub: 1 } });
+if (shp && !calm) gsap.to('.room .beam', { rotate: 8, opacity: .35, ease: 'none', scrollTrigger: { trigger: '.skyhero', start: 'top top', end: 'bottom bottom', scrub: 1 } });
 /* ---- fx: inner hero, words drift and the room sinks behind ---- */
 const subRoom = $('.hero .room');
-if (subRoom && !reduce) gsap.to(subRoom, { yPercent: 18, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
+if (subRoom && !calm) gsap.to(subRoom, { yPercent: 18, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
 /* ---- fx: cursor spotlight on panels, cards and steps ---- */
 if (!touch) $$('.panel, .faq details, .stat').forEach(c => {
   c.classList.add('spot');
@@ -796,21 +794,20 @@ if (!touch) $$('.panel, .faq details, .stat').forEach(c => {
 /* ---- fx: chat bubbles appear in order, hold, then clear together and replay ---- */
 $$('.bubbles').forEach(bx => {
   const sp = $$('span', bx);
-  if (reduce) { gsap.set(sp, { opacity: 1 }); return; }
-  const tl = gsap.timeline({ repeat: -1, repeatDelay: .4, paused: true })
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: .4, paused: true })
     .fromTo(sp, { opacity: 0, y: 16, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: 'back.out(1.6)', stagger: .75 })
     .to(sp, { opacity: 0, y: -8, duration: .4, ease: 'power2.in' }, '+=2.6');
   ScrollTrigger.create({ trigger: bx, start: 'top 90%', end: 'bottom top', onToggle: st => st.isActive ? tl.play() : tl.pause() });
 });
 /* ---- fx: stats flicker on like a scoreboard ---- */
-$$('.stat b').forEach(b => { if (!reduce) gsap.fromTo(b, { opacity: 0, filter: 'blur(10px) brightness(3)' }, { opacity: 1, filter: 'blur(0px) brightness(1)', duration: 1, ease: 'steps(6)', clearProps: 'filter', scrollTrigger: { trigger: b, start: 'top 90%', once: true } }); });
+$$('.stat b').forEach(b => { gsap.fromTo(b, { opacity: 0, filter: 'blur(10px) brightness(3)' }, { opacity: 1, filter: 'blur(0px) brightness(1)', duration: 1, ease: 'steps(6)', clearProps: 'filter', scrollTrigger: { trigger: b, start: 'top 90%', once: true } }); });
 /* ---- fx: CTA headline pulls in from huge as you arrive ---- */
-$$('.cta .display').forEach(h => { if (!reduce) gsap.fromTo(h, { scale: 1.35, letterSpacing: '.04em' }, { scale: 1, letterSpacing: '-.015em', ease: 'none', scrollTrigger: { trigger: h, start: 'top bottom', end: 'center 55%', scrub: 1 } }); });
+$$('.cta .display').forEach(h => { if (!calm) gsap.fromTo(h, { scale: 1.35, letterSpacing: '.04em' }, { scale: 1, letterSpacing: '-.015em', ease: 'none', scrollTrigger: { trigger: h, start: 'top bottom', end: 'center 55%', scrub: 1 } }); });
 
 /* ---- fx8: example sites come alive on hover and open in a viewer ---- */
 {
   const FR = '.wgrid .witem .frame, .store-shots .frame';
-  const hasG = typeof gsap !== 'undefined' && !reduce;
+  const hasG = typeof gsap !== 'undefined';
   const capOf = f => { const it = f.closest('.witem, figure'); const b = it && $('.wcap b, figcaption b', it), s = it && $('.wcap span, figcaption span', it);
     return { n: b ? b.textContent : '', c: s ? s.textContent : '', k: it && it.dataset.k ? it.dataset.k : (f.closest('.store-shots') ? 'shop' : '') }; };
   // a 5-second "tour" of each design: camera moves over the screenshot while a live layer plays (cart, chart, app, form)
@@ -860,8 +857,7 @@ $$('.cta .display').forEach(h => { if (!reduce) gsap.fromTo(h, { scale: 1.35, le
   // cards with real footage: the moving file loads only on first hover, then fades in over the still poster
   const liveIO = touch && 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target._live(e.isIntersecting)), { threshold: .5 }) : null;
   const live = (f, im) => {
-    if (reduce) return;
-    f.classList.add('has-live');
+        f.classList.add('has-live');
     const vp = document.createElement('span'); vp.className = 'fx-vp'; im.before(vp); vp.appendChild(im);
     let el = null;
     f._live = on => {
@@ -907,13 +903,13 @@ $$('.cta .display').forEach(h => { if (!reduce) gsap.fromTo(h, { scale: 1.35, le
   const pad = n => String(n).padStart(2, '0');
   const show = i => {
     idx = (i + list.length) % list.length; const f = list[idx], d = capOf(f), src = $('img', f);
-    img.src = !reduce && /\.webp$/.test(src.dataset.live || '') ? src.dataset.live : src.currentSrc || src.src; img.alt = `${d.n}${d.c ? ', ' + d.c : ''}`;
+    img.src = /\.webp$/.test(src.dataset.live || '') ? src.dataset.live : src.currentSrc || src.src; img.alt = `${d.n}${d.c ? ', ' + d.c : ''}`;
     $('.pv-cap b', pv).textContent = d.n; $('.pv-cap span', pv).textContent = d.c;
     $('.pv-url', pv).textContent = f.closest('.store-shots') ? `${d.c} · ${d.n}` : d.n;
     $('.pv-n', pv).textContent = `${pad(idx + 1)} / ${pad(list.length)}`;
     $('.pv-cta', pv).href = 'contact' + (d.k === 'shop' ? '?s=store' : '?s=build');
     $$('.pv-arrow', pv).forEach(b => b.hidden = list.length < 2);
-    img.classList.remove('kb'); void img.offsetWidth; if (!reduce) img.classList.add('kb');
+    img.classList.remove('kb'); void img.offsetWidth; img.classList.add('kb');
     if (hasG) gsap.fromTo(img, { opacity: 0 }, { opacity: 1, duration: .5, ease: 'power2.out' });
   };
   const flip = f => { const a = f.getBoundingClientRect(), b = win.getBoundingClientRect();

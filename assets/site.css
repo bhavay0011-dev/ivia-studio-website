@@ -423,7 +423,7 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);overflow:hidden}
 
 .prog{position:fixed;left:0;top:0;height:3px;background:var(--acc);z-index:70;transform-origin:left;transform:scaleX(0)}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js [data-reveal],.js .sw>span{opacity:1;transform:none}.grain{display:none}}
+@media (prefers-reduced-motion:reduce){.js [data-reveal],.js .sw>span{opacity:1;transform:none}.grain{display:none}}
 /* scroll-scrubbed statement */
 .scrub{font:600 clamp(26px,3.6vw,52px)/1.18 var(--fd);letter-spacing:-.02em;margin:0;max-width:24ch}
 .js .scrub .sw>span{transform:none;transition:none;opacity:clamp(.13,calc(var(--p,0)*var(--n,20)*1.5 - var(--i)),1)}
@@ -838,7 +838,6 @@ html.pv-open #ivc-launch,html.pv-open #ivc-tip{opacity:0;pointer-events:none}
 .v4-res{position:relative}.v4-res div:not(.me){animation:v4drop 7s var(--ease) infinite}
 @keyframes v4drop{0%,30%{transform:translateY(calc(-100% - 6px))}50%,100%{transform:none}}
 @media(max-width:900px){.scards .panel .vis.v4{min-height:300px;padding:14px}.v4-phone{display:none}}
-@media(prefers-reduced-motion:reduce){.v4 *{animation:none!important}}
 
 @media(min-width:900px){#overlay ul{display:grid;grid-template-columns:1fr 1fr;column-gap:6vw}}
 @media(max-width:899px){#overlay{justify-content:flex-start}#overlay a.big{font-size:clamp(26px,8vw,40px)}}
@@ -867,7 +866,6 @@ html.pv-open #ivc-launch,html.pv-open #ivc-tip{opacity:0;pointer-events:none}
 .tk:hover{transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(0,0,0,.3)}
 .tk img{width:26px;height:26px;flex:none}.tk .mono{width:26px;height:26px;flex:none;border-radius:7px;display:grid;place-items:center;background:#0b0d16;color:#fff;font-size:11px}
 @media(max-width:760px){.stk-g{grid-template-columns:minmax(0,1fr);gap:14px}.stk{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.dash *{animation:none!important}}
 
 /* breathing room: looser headings and body copy on every screen */
 body{line-height:1.7}
@@ -911,7 +909,6 @@ h2.t{margin-bottom:28px}
 .fx-form i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.28);transform-origin:0 50%}
 .fx-form i:nth-child(2){width:70%}
 .fx-form u{justify-self:start;text-decoration:none;padding:5px 12px;border-radius:99px;background:var(--accB);font-weight:600;font-size:11px}
-@media (prefers-reduced-motion:reduce){.fx-layer,.fx-shine,.fx-prog{display:none}}
 
 /* real footage on hover */
 .fx-vp .fx-live{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity .35s var(--ease);pointer-events:none}
@@ -961,11 +958,9 @@ h2.t{margin-bottom:28px}
 .viz-pts{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
 .viz-pts li{display:grid;gap:4px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
 .viz-pts b{color:var(--fg);font-size:16px}
-@media(prefers-reduced-motion:reduce){.viz *{animation:none!important}.viz-line .ln{stroke-dashoffset:0}.viz-donut .sg{stroke-dasharray:var(--a) calc(100 - var(--a))}}
 /* services page: tiny live chart in the analytics card */
 .svc-spark{width:100%;height:46px;display:block}
 .svc-spark path{stroke-dasharray:1;stroke-dashoffset:1;animation:vzdraw 5s var(--ease) infinite}
-@media(prefers-reduced-motion:reduce){.svc-spark path{animation:none;stroke-dashoffset:0}}
 /* filled buttons always get dark text (the fill is light) */
 .btn.filled:not(.solid),.btn:not(.solid):focus-visible,.no-motion .btn:not(.solid):hover{color:#08090d}
 .btn.solid.filled,.btn.solid:focus-visible{color:var(--accB)}
