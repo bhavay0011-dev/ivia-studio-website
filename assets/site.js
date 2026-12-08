@@ -142,11 +142,14 @@ function initRoom() {
   host.prepend(room.el);
   room.tvs = $$('.tv-p', room.el).map((el, i) => ({ el, z: -POS[i][3] }));
   if (calm) return;
-  let sx = 0, sy = 0;
+  let sx = 0, sy = 0, lastPk = NaN;
   (function loop() {
     requestAnimationFrame(loop);
     const r = host.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    sx += (mouse.nx - sx) * .06; sy += (mouse.ny - sy) * .06;
+    const dx = (mouse.nx - sx) * .06, dy = (mouse.ny - sy) * .06;
+    const pk = home ? room.hp : scrollY;
+    if (Math.abs(dx) < 1e-4 && Math.abs(dy) < 1e-4 && pk === lastPk) return; // idle: nothing moved, skip style writes
+    lastPk = pk; sx += dx; sy += dy;
     room.el.style.setProperty('--mx', sx.toFixed(3)); room.el.style.setProperty('--my', (-sy).toFixed(3));
     room.el.style.setProperty('--lx', (50 + sx * 30).toFixed(1) + '%'); room.el.style.setProperty('--ly', (40 - sy * 20).toFixed(1) + '%');
     /* home: dolly the camera forward through the screens; inner pages: a gentle push as you leave */
