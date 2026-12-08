@@ -211,7 +211,7 @@ function initWork() {
   const stage = $('.ring-stage');
   if (stage) {
     const ring = $('.ring', stage), RING = WORK.slice(0, lite ? 10 : 16), N = RING.length;
-    ring.innerHTML = RING.map((w, i) => `<div class="ring-item" data-i="${i}"><div class="wcard" data-cursor="Drag">${mockHTML(w)}</div><div class="wcap"><b>${esc(w.n)}</b><span>${esc(w.c)}</span></div></div>`).join('');
+    ring.innerHTML = RING.map((w, i) => `<div class="ring-item" data-i="${i}"><div class="wcard" data-cursor="Drag">${mockHTML(w, true)}</div><div class="wcap"><b>${esc(w.n)}</b><span>${esc(w.c)}</span></div></div>`).join('');
     const items = $$('.ring-item', ring);
     let R = 0, cw = 0;
     const lay = () => {

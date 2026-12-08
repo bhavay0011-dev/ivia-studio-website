@@ -1085,3 +1085,7 @@ html{overflow-x:clip}
 /* ivg phone: smaller pill so it does not crowd the page */
 @media (max-width:600px){.ivg{left:10px;bottom:10px;font-size:12px}.ivg summary{min-height:36px;padding:0 12px 0 11px;gap:6px;box-shadow:0 6px 18px rgba(79,107,255,.4)}.ivg summary:before{display:none}.ivg summary .ivg-d{width:6px;height:6px;box-shadow:8px 0 0 #fff;margin-right:8px}.ivg summary svg{width:12px;height:12px}}
 @media print{.ivg{display:none}}
+
+/* phones: ring captions clear the tunnel; no mouse hint on touch */
+@media (max-width:899px){.ring-sec{padding-bottom:110px}}
+@media (hover:none){.steer{display:none}}
