@@ -1089,3 +1089,6 @@ html{overflow-x:clip}
 /* phones: ring captions clear the tunnel; no mouse hint on touch */
 @media (max-width:899px){.ring-sec{padding-bottom:110px}}
 @media (hover:none){.steer{display:none}}
+
+/* long emails wrap instead of spilling out of narrow footer columns */
+a[href^="mailto:"]{overflow-wrap:anywhere}
