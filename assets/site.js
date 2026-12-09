@@ -15,7 +15,7 @@ const small = innerWidth < 760;
 /* Reduce Motion (also switched on by Android battery saver): skip big movement (parallax, spin, smooth scroll), keep fades and small loops */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* phones: fewer 3D layers so mobile Safari does not run out of memory and reload */
-const lite = touch || small;
+const lite = innerWidth < 900; // by width, so 'Request desktop site' on a phone gets the desktop version
 if (lite) document.documentElement.classList.add('lite');
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -219,8 +219,12 @@ function initWork() {
       R = Math.round(cw / (2 * Math.tan(Math.PI / N)) * 1.12);
       items.forEach((it, i) => { it.style.transform = `rotateY(${i * 360 / N}deg) translateZ(${R}px) translate(${-cw / 2}px,${-ch / 2}px)`; });
       stage.style.perspective = Math.max(1400, R * 2.6) + 'px';
+      /* reserve room for the lowest card caption at any angle, so the ring never runs into the next section at any screen size */
+      stage.style.marginBottom = '0px'; const sb = stage.getBoundingClientRect().bottom; let mb = sb;
+      for (let s = 0; s < 8; s++) { const a = s * 45 / N; ring.style.transform = `translateZ(${-R}px) rotateX(-6deg) rotateY(${a}deg)`; items.forEach((it, i) => { if (Math.cos((i * 360 / N + a) * Math.PI / 180) > 0) mb = Math.max(mb, $('.wcap', it).getBoundingClientRect().bottom); }); }
+      stage.style.marginBottom = Math.ceil(mb - sb + 20) + 'px';
     };
-    lay(); addEventListener('resize', lay);
+    lay(); addEventListener('resize', lay); addEventListener('load', lay); if (document.fonts) document.fonts.ready.then(lay);
     let ang = 0, vel = .12, drag = false, lx = 0, inView = true;
     whenVisible(stage, () => inView = true, () => inView = false);
     stage.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; stage.setPointerCapture(e.pointerId); });
