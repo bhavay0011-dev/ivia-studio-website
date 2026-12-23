@@ -27,10 +27,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/site.css?v=24">
+<link rel="stylesheet" href="assets/site.css?v=25">
 <script>document.documentElement.className='js';setTimeout(function(){if(!window.__ivia)document.documentElement.className=''},3000)</script>
 <script src="assets/tracking.js?v=3"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What AI solutions does Ivia Studio build?","acceptedAnswer":{"@type":"Answer","text":"Yes. We build AI that does real work: Website assistant trained on your site, price lists, PDFs and FAQs, with sources shown; AI voice receptionist that answers calls and books appointments; Lead qualifier that scores leads into your CRM or Google Sheet; Review replies, document reader, smart search and follow-up automations. Replies stay grounded in your content, in English & Hindi, with a human handoff when it matters."}},{"@type":"Question","name":"Which languages do your AI assistants understand?","acceptedAnswer":{"@type":"Answer","text":"Our AI assistants and WhatsApp bots understand English, Hindi and the Hinglish mix most people actually type, and reply in the customer's language."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What AI solutions does Ivia Studio build?","acceptedAnswer":{"@type":"Answer","text":"Website assistants, voice receptionists, lead qualifiers, review replies, document reading, smart search and follow-up automations. Replies stay grounded in your content, with a human handoff."}},{"@type":"Question","name":"Which languages do your AI assistants understand?","acceptedAnswer":{"@type":"Answer","text":"English, Hindi and the Hinglish mix most people actually type. Our WhatsApp bots and voice agents do the same, and reply in the customer's language."}}]}</script>
 </head>
 <body data-page="ai">
 <main>
@@ -80,9 +80,9 @@
       <div class="card" data-tilt data-reveal style="--d:60ms"><div class="ic" data-ic="mic"></div><h3>AI voice receptionist</h3><p>Picks up calls, answers common questions, books appointments and forwards urgent ones. <a href="voice" style="color:var(--acc);white-space:nowrap">See AI voice agents &rarr;</a></p></div>
       <div class="card" data-tilt data-reveal style="--d:120ms"><div class="ic" data-ic="target"></div><h3>Lead qualifier</h3><p>Asks the right questions, scores the lead and drops it into your CRM or Google Sheet.</p></div>
       <div class="card" data-tilt data-reveal><div class="ic" data-ic="star"></div><h3>Review replies</h3><p>Drafts on-brand replies to every Google review for you to approve in one tap.</p></div>
-      <div class="card" data-tilt data-reveal style="--d:60ms"><div class="ic" data-ic="doc"></div><h3>Document reader</h3><p>Pulls data out of invoices, forms and IDs into your system, instead of manual typing.</p></div>
+      <div class="card" data-tilt data-reveal style="--d:60ms"><div class="ic" data-ic="doc"></div><h3>Document reader</h3><p>Pulls data out of invoices, forms and IDs into your system, instead of manual typing. <a href="https://tech.iviasolutions.in/document-ai" target="_blank" rel="noopener" style="color:var(--acc);white-space:nowrap">Document AI &#8599;</a></p></div>
       <div class="card" data-tilt data-reveal style="--d:120ms"><div class="ic" data-ic="search"></div><h3>Smart search</h3><p>Customers describe what they want in plain words and get the right products back.</p></div>
-      <div class="card" data-tilt data-reveal><div class="ic" data-ic="users"></div><h3>Staff knowledge bot</h3><p>Your team asks about SOPs, policies and past work, and gets the answer with the source.</p></div>
+      <div class="card" data-tilt data-reveal><div class="ic" data-ic="users"></div><h3>Staff knowledge bot</h3><p>Your team asks about SOPs, policies and past work, and gets the answer with the source. <a href="https://tech.iviasolutions.in/generative-ai" target="_blank" rel="noopener" style="color:var(--acc);white-space:nowrap">Generative AI &#8599;</a></p></div>
       <div class="card" data-tilt data-reveal style="--d:60ms"><div class="ic" data-ic="refresh"></div><h3>Follow-up automations</h3><p>Reminders, re-booking nudges and abandoned-cart messages that write themselves.</p></div>
       <div class="card" data-tilt data-reveal style="--d:120ms"><div class="ic" data-ic="mega"></div><h3>Content drafting</h3><p>Product descriptions, posts and blog drafts in your voice, reviewed before they go out.</p></div>
     </div>
@@ -91,7 +91,7 @@
 
 <section class="band" aria-labelledby="how-h">
   <div class="wrap">
-    <div class="head"><h2 class="t" id="how-h">How your assistant knows your business</h2><p class="lead" data-reveal>It answers from your material, not from guesses. That is what keeps replies accurate.</p></div>
+    <div class="head"><h2 class="t" id="how-h">How your assistant knows your business</h2><p class="lead" data-reveal>It answers from your material, not from guesses. We choose the model, connect the actions and test it against your real customer questions before launch. Then we keep improving it from actual conversations.</p></div>
     <div class="pipe" data-reveal>
       <div class="node"><div class="ic" data-ic="doc"></div><b>Your content</b><small>Site, PDFs, FAQs, prices</small></div>
       <div class="conn" style="--i:0" aria-hidden="true"></div>
@@ -103,51 +103,9 @@
       <div class="conn" style="--i:3" aria-hidden="true"></div>
       <div class="node"><div class="ic" data-ic="bolt"></div><b>Act</b><small>Book, capture, hand off</small></div>
     </div>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="embed-h" style="padding-top:0">
-  <div class="wrap split2">
-    <div class="term" data-code-box data-reveal>
-      <div class="term-h"><i></i><i></i><i></i><div class="tabs" role="group" aria-label="Code samples"><button data-tab="cfg">assistant.config.ts</button><button data-tab="embed">embed.html</button></div></div>
-      <pre class="code" style="--h:330px" aria-label="Animated code sample"></pre>
-<script type="text/plain" data-code="cfg">
-// assistant.config.ts: what we tune for your business
-export default {
-  name: "Aria",
-  knowledge: ["./docs/*.pdf", "/faq", "/pricing"],
-  tone: "warm, short, never pushy",
-  languages: ["en", "hi"],
-  actions: { bookDemo, captureLead, handoffToHuman },
-  guardrails: { citeSources: true, stayOnTopic: true },
-  model: "best-fit" // we pick for quality and cost
-};
-</script>
-<script type="text/plain" data-code="embed">
-<!-- One line puts the assistant on any page -->
-<script src="/assistant.js"
-  data-bot="your-brand"
-  data-theme="auto"
-  data-handoff="whatsapp"
-  defer><\/script>
-</script>
-    </div>
-    <div>
-      <div class="kick" data-reveal><i></i>Under the hood</div>
-      <h2 class="t" id="embed-h">Tuned, not just switched on.</h2>
-      <p class="lead" data-reveal>We choose the model, write the instructions, connect the actions and test it against your real customer questions before launch. Then we keep improving it from actual conversations.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band light" aria-labelledby="safe-h">
-  <div class="wrap">
-    <div class="head"><h2 class="t" id="safe-h">Guardrails come standard</h2></div>
-    <div class="grid">
-      <div class="card" data-reveal><div class="ic" data-ic="doc"></div><h3>Grounded answers</h3><p>Replies come from your approved content, with the source shown.</p></div>
-      <div class="card" data-reveal style="--d:60ms"><div class="ic" data-ic="users"></div><h3>Human handoff</h3><p>Complaints, edge cases and big orders go straight to your team.</p></div>
-      <div class="card" data-reveal style="--d:120ms"><div class="ic" data-ic="shield"></div><h3>Private by design</h3><p>We pick providers and settings that keep your business data private.</p></div>
-      <div class="card" data-reveal style="--d:180ms"><div class="ic" data-ic="chart"></div><h3>Full visibility</h3><p>Every conversation is logged so you can review, correct and learn.</p></div>
+    <div class="grid g2" style="margin-top:40px">
+      <div class="card" data-reveal><div class="ic" data-ic="shield"></div><h3>Private by design</h3><p>We pick providers and settings that keep your business data private.</p></div>
+      <div class="card" data-reveal style="--d:80ms"><div class="ic" data-ic="chart"></div><h3>Full visibility</h3><p>Every conversation is logged so you can review, correct and learn.</p></div>
     </div>
   </div>
 </section>
@@ -156,8 +114,8 @@ export default {
   <div class="wrap split2" style="align-items:start">
     <div><h2 class="t" id="faq-h">Questions people ask</h2><p class="lead" data-reveal>Anything else, ask us on WhatsApp. A human answers that one.</p></div>
     <div class="faq" data-reveal>
-      <details><summary>What AI solutions does Ivia Studio build?<i></i></summary><p class="ans">Yes. We build AI that does real work: Website assistant trained on your site, price lists, PDFs and FAQs, with sources shown; AI voice receptionist that answers calls and books appointments; Lead qualifier that scores leads into your CRM or Google Sheet; Review replies, document reader, smart search and follow-up automations. Replies stay grounded in your content, in English &amp; Hindi, with a human handoff when it matters.</p></details>
-      <details><summary>Which languages do your AI assistants understand?<i></i></summary><p class="ans">Our AI assistants and WhatsApp bots understand English, Hindi and the Hinglish mix most people actually type, and reply in the customer's language.</p></details>
+      <details><summary>What AI solutions does Ivia Studio build?<i></i></summary><p class="ans">Website assistants, voice receptionists, lead qualifiers, review replies, document reading, smart search and follow-up automations. Replies stay grounded in your content, with a human handoff.</p></details>
+      <details><summary>Which languages do your AI assistants understand?<i></i></summary><p class="ans">English, Hindi and the Hinglish mix most people actually type. Our WhatsApp bots and voice agents do the same, and reply in the customer's language.</p></details>
     </div>
   </div>
 </section>
@@ -170,8 +128,8 @@ export default {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/site.js?v=24"></script>
-<script src="assets/ivvy.js?v=14" defer></script>
-<!--ivg--><details class="ivg"><summary><span class="ivg-d" aria-hidden="true"></span>IVIA group <small style="opacity:.8;font-weight:500">· 3 sites</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></summary><div class="ivg-m" role="navigation" aria-label="IVIA group websites"><a class="ivg-h" href="https://www.iviasolutions.in/"><small>Parent company</small>IVIA Solutions<small>One group, three companies</small></a><p class="ivg-l">Our companies</p><a href="https://marketing.iviasolutions.in/">IVIA Marketing<small>Ads, SEO and growth</small></a><a href="https://studio.iviasolutions.in/" aria-current="true">IVIA Studio<small>Websites, apps and stores (you are here)</small></a><a href="https://tech.iviasolutions.in/">IVIA Technologies<small>AI, software, cloud and data</small></a></div></details><!--/ivg-->
+<script src="assets/site.js?v=25"></script>
+<script src="assets/ivvy.js?v=15" defer></script>
+<!--ivg--><details class="ivg"><summary><span class="ivg-d" aria-hidden="true"></span>IVIA group <small style="opacity:.8;font-weight:500">· 3 sites</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></summary><div class="ivg-m" role="navigation" aria-label="IVIA group websites"><a class="ivg-h" href="https://www.iviasolutions.in/"><small>Parent company</small>IVIA Solutions<small>One group, three companies</small></a><p class="ivg-l">Our companies</p><a href="https://marketing.iviasolutions.in/">IVIA Marketing<small>Ads, SEO and growth</small></a><a href="https://studio.iviasolutions.in/" aria-current="true">IVIA Studio<small>Websites, stores and AI assistants (you are here)</small></a><a href="https://tech.iviasolutions.in/">IVIA Technologies<small>AI agents, commerce, apps, AR and VR</small></a></div></details><!--/ivg-->
 </body>
 </html>

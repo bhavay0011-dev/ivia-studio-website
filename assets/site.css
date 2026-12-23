@@ -919,7 +919,7 @@ h2.t{margin-bottom:28px}
 /* services page cards: whole card is a link */
 .svc-c{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}
 .svc-c h3{margin:0}
-.svc-c .tags{margin-top:auto}
+.svc-go{margin-top:auto}
 .svc-n{position:absolute;top:22px;right:24px;font:500 13px var(--fm,monospace);letter-spacing:.1em;opacity:.45}
 .svc-go{display:inline-flex;gap:8px;font-weight:700;font-size:14px;color:var(--accB)}
 .svc-go span{transition:transform .4s var(--ease)}

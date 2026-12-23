@@ -24,7 +24,7 @@ var IVIA_CHAT = {
   var C = IVIA_CHAT, D = document, W = window;
   if (W.__ivc) return; W.__ivc = 1;
   var SRC = (D.currentScript && D.currentScript.src) || 'assets/ivvy.js';
-  var KB_URL = SRC.replace(/ivvy\.js(\?.*)?$/, 'ivvy-kb.js') + '?v=7';
+  var KB_URL = SRC.replace(/ivvy\.js(\?.*)?$/, 'ivvy-kb.js') + '?v=8';
 
   function start() {
   var body = D.body;
@@ -41,8 +41,8 @@ var IVIA_CHAT = {
 
   var PERS = {
     ivia: { name: 'Ivvy <em>by ivia marketing</em>', short: 'Ivvy', av: '<span class="eyes"><i></i><i></i></span>', avc: '',
-      hello: "Hi! I'm **Ivvy**, Ivia Studio's assistant. Ask me about websites, apps, Shopify and WooCommerce stores, AI assistants, WhatsApp bots or Google growth, or tell me what you want to build.",
-      ph: 'Ask Ivvy about websites, stores, AI…', tip: "Hi, I'm Ivvy 👋 Planning a website, store or app? Ask me." },
+      hello: "Hi! I'm **Ivvy**, Ivia Studio's assistant. Ask me about websites, Shopify and WooCommerce stores, AI assistants, WhatsApp bots or Google Business Profile, or tell me what you want to build.",
+      ph: 'Ask Ivvy about websites, stores, AI…', tip: "Hi, I'm Ivvy 👋 Planning a website or an online store? Ask me." },
     bidvista: { name: 'Ivvy <em>by ivia marketing</em>', short: 'Ivvy', av: '<span class="eyes"><i></i><i></i></span>', avc: '',
       hello: "Hi! I'm **Ivvy**, ivia's assistant. On this page I can tell you about Bidvista, explain ACOS, TACOS and bids, run the bid formulas for you, or add you to early access.",
       ph: 'Ask Ivvy about Bidvista, ACOS, bids…', tip: "Hi, I'm Ivvy 👋 Ask me about Bidvista or your Amazon numbers." }
@@ -200,7 +200,7 @@ var IVIA_CHAT = {
     if (price != null && acos != null && cvr != null && !be) wantsCpc = true;
     if (wantsCpc && cpa != null && cvr != null && acos == null) {
       var mc = cpa * cvr / 100;
-      return { id: 'calc_gcpc', t: 'Max CPC = target CPA × conversion rate\n[[' + inr(cpa) + ' × ' + cvr + '% = ' + inr(r2(mc), 2) + ']]\nBid around **' + inr(r2(mc), 2) + '** per click to hit your target CPA. More on [Google Ads](growth).', chips: ['How do you manage Google Ads?', 'lead:Get a free audit'] };
+      return { id: 'calc_gcpc', t: 'Max CPC = target CPA × conversion rate\n[[' + inr(cpa) + ' × ' + cvr + '% = ' + inr(r2(mc), 2) + ']]\nBid around **' + inr(r2(mc), 2) + '** per click to hit your target CPA. More on [Google Ads](https://marketing.iviasolutions.in/google-ads).', chips: ['How do you manage Google Ads?', 'lead:Get a free audit'] };
     }
     if (wantsCpc) {
       if (price != null && acos != null && cvr != null) {

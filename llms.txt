@@ -1,23 +1,22 @@
 # Ivia Studio
 
-> Ivia Studio is an India-based studio that designs and codes websites, mobile apps, Shopify and WooCommerce stores, AI chatbots, AI voice agents and WhatsApp bots from scratch. Every site is built SEO and GEO-ready. Its sister company, ivia marketing (https://marketing.iviasolutions.in/), runs performance marketing.
+> Ivia Studio is an India-based studio that designs and codes websites, landing pages, Shopify and WooCommerce stores, AI chatbots, AI voice agents and WhatsApp bots from scratch. Every site is built SEO and GEO-ready. Its sister company, ivia marketing (https://marketing.iviasolutions.in/), runs performance marketing. Its sister company IVIA Technologies (https://tech.iviasolutions.in/) builds AI agents, commerce, custom web apps, mobile apps, virtual try-on, AR and VR.
 
 Contact: connect@iviasolutions.in (projects), support@iviasolutions.in (support), WhatsApp +91 86 07 07 05 05.
 
 ## Pages
 
-- [Website & App Development Company in India](https://studio.iviasolutions.in/): Ivia Studio builds SEO & GEO-ready websites, apps and Shopify/WooCommerce stores from scratch, adds AI chatbots and WhatsApp bots, and gets you found on Google.
-- [Website, App & Shopify Store Development](https://studio.iviasolutions.in/build): SEO & GEO-ready custom website development, mobile apps, web apps and Shopify or WooCommerce stores, built from scratch. Design, code, hosting, domain and email by one team.
+- [Website & Store Development Company in India](https://studio.iviasolutions.in/): Ivia Studio builds SEO & GEO-ready websites and Shopify/WooCommerce stores from scratch, adds AI chatbots and WhatsApp bots, and gets you found on Google.
+- [Website & Shopify Store Development](https://studio.iviasolutions.in/build): SEO & GEO-ready custom websites, landing pages and Shopify or WooCommerce stores, built from scratch. Design, code, hosting, domain and email by one team.
 - [AI Chatbot & AI Integration Services](https://studio.iviasolutions.in/ai): AI chatbots and AI integrations for your website and business: assistants trained on your business that answer customers, book appointments and qualify leads 24/7.
 - [WhatsApp Chatbot & WhatsApp Business API Setup](https://studio.iviasolutions.in/whatsapp): WhatsApp chatbots on the official WhatsApp Business API: answer questions, book slots, take orders and share payment links automatically, 24/7.
-- [Google Business Profile Optimisation & Google Ads](https://studio.iviasolutions.in/growth): Rank higher on Google Maps and local search. We optimise your Google Business Profile for the local map pack and run Google Ads when you want the top spot now.
+- [Google Business Profile Optimisation & Local Search](https://studio.iviasolutions.in/growth): Rank higher on Google Maps and local search. We set up and optimise your Google Business Profile: categories, reviews, photos and posts.
 - [Our Work: 100+ Websites, Online Stores & Apps](https://studio.iviasolutions.in/work): See 100+ websites, Shopify and WooCommerce stores, web apps and dashboards for clinics, D2C brands, restaurants, real estate, coaching and SaaS.
-- [Get Your Website or App Built](https://studio.iviasolutions.in/contact): Tell us what you are building. Get a plan for your website, app, online store, AI chatbot or WhatsApp bot. Email connect@iviasolutions.in or WhatsApp +91 86 07 07 05 05.
+- [Get Your Website or Store Built](https://studio.iviasolutions.in/contact): Tell us what you are building. Get a plan for your website, online store, AI chatbot or WhatsApp bot. Email connect@iviasolutions.in or WhatsApp +91 86 07 07 05 05.
 - [Blog: Websites, SEO, WhatsApp Bots & AI Chatbots](https://studio.iviasolutions.in/blog): Practical guides from Ivia Studio on SEO-friendly websites, Shopify and WooCommerce, WhatsApp Business API, AI chatbots and Google Business Profile.
 - [AI Voice Agents for Business Calls](https://studio.iviasolutions.in/voice): AI voice agents that answer and make business calls in English, Hindi and Hinglish: book appointments, qualify leads, send reminders and hand off to your team.
 - [Website Analytics & Tracking Setup: GA4, Search Console, Meta Pixel, Clarity](https://studio.iviasolutions.in/analytics): Every website we build ships with tracking set up properly: GA4, Google Search Console, Meta Pixel and Conversions API, Microsoft Clarity, Tag Manager and call and WhatsApp click tracking.
-- [Services: Websites, Stores, AI, WhatsApp & Google](https://studio.iviasolutions.in/services): Every Ivia Studio service in one place: websites and apps, Shopify and WooCommerce stores, AI chatbots, AI voice agents, WhatsApp bots, Google growth and analytics.
-- [Our Tech Stack: Frontend, Backend, AI, BaaS & Cloud](https://studio.iviasolutions.in/stack): The languages, frameworks and services we build with: React, Next.js, Flutter, Node.js, Python, PostgreSQL, Supabase, Firebase, Claude, Gemini, AWS, Cloudflare and more.
+- [Services: Websites, Stores, AI, WhatsApp & Google](https://studio.iviasolutions.in/services): Every Ivia Studio service in one place: websites, Shopify and WooCommerce stores, AI chatbots, AI voice agents, WhatsApp bots, Google Business Profile and analytics.
 
 ## Guides
 

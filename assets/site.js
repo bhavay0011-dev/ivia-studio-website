@@ -68,8 +68,8 @@ const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 /* [href, label, page key]: the same links in the top bar and the menu, like iviasolutions.in */
 const LINKS = [['./', 'Home', 'home'], ['services', 'Services', 'svc'], ['work', 'Our Work', 'work'], ['blog', 'Blog', 'blog'], ['contact', 'Contact', 'contact']];
 /* every service, shown in the Services dropdown and the menu's side column */
-const SVCS = [['build', 'Websites & Apps', 'Built from scratch, fast', 'layout'], ['build#stores', 'Shopify & WooCommerce', 'Stores that sell', 'cart'], ['ai', 'AI Integrations', 'Chatbots on your data', 'spark'], ['voice', 'AI Voice Agents', 'Answer every call', 'mic'], ['whatsapp', 'WhatsApp Bots', 'Replies, orders, follow-ups', 'chat'], ['growth', 'Google Growth', 'Business Profile & Ads', 'search'], ['analytics', 'Analytics & Tracking', 'GA4, Pixel, Clarity', 'chart'], ['stack', 'Tech Stack', 'What we build with', 'server']];
-const SVC_PAGES = ['services', 'build', 'ai', 'voice', 'whatsapp', 'growth', 'analytics', 'stack'];
+const SVCS = [['build', 'Websites', 'Built from scratch, fast', 'layout'], ['build#stores', 'Shopify & WooCommerce', 'Stores that sell', 'cart'], ['ai', 'AI Integrations', 'Chatbots on your data', 'spark'], ['voice', 'AI Voice Agents', 'Answer every call', 'mic'], ['whatsapp', 'WhatsApp Bots', 'Replies, orders, follow-ups', 'chat'], ['growth', 'Google Business Profile', 'Get found nearby', 'search'], ['analytics', 'Analytics & Tracking', 'GA4, Pixel, Clarity', 'chart'], ['build#scope', 'Hosting, domain & care', 'In your name, looked after', 'cloud']];
+const SVC_PAGES = ['services', 'build', 'ai', 'voice', 'whatsapp', 'growth', 'analytics'];
 const waHref = txt => { const d = CONFIG.whatsapp.replace(/\D/g, ''); return `https://wa.me/${d.length > 7 ? d : ''}?text=${encodeURIComponent(txt || 'Hi Ivia Studio, I want to talk about a project.')}`; };
 let seen = false; try { seen = sessionStorage.getItem('ivst_seen') === '1'; sessionStorage.setItem('ivst_seen', '1'); } catch (e) {}
 const useLoader = page === 'home' && !seen;
@@ -85,7 +85,7 @@ ${useLoader ? '<div id="loader" aria-hidden="true"><div class="lc"><img src="ass
   <div class="nav-r"><a class="nav-cta" href="contact">Start a project</a>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span class="mlbl">Menu</span><span class="bars"><b></b><b></b></span></button></div>
 </header>
-<div id="overlay" aria-hidden="true" data-lenis-prevent><div class="ov-main"><ul>${LINKS.map(([h, t, k]) => `<li><a class="big ${k === page || (k === 'svc' && SVC_PAGES.includes(page)) ? 'on' : ''}" href="${h}"><span class="t">${t}</span></a></li>`).join('')}<li><a class="big sister mk" href="https://marketing.iviasolutions.in/" target="_blank" rel="noopener"><span class="t">Ads &amp; growth</span><sup>&#8599;</sup></a></li><li><a class="big sister tc" href="https://tech.iviasolutions.in/" target="_blank" rel="noopener"><span class="t">Software &amp; AI</span><sup>&#8599;</sup></a></li><li><a class="big sister gp" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><span class="t">IVIA group</span><sup>&#8599;</sup></a></li></ul>
+<div id="overlay" aria-hidden="true" data-lenis-prevent><div class="ov-main"><ul>${LINKS.map(([h, t, k]) => `<li><a class="big ${k === page || (k === 'svc' && SVC_PAGES.includes(page)) ? 'on' : ''}" href="${h}"><span class="t">${t}</span></a></li>`).join('')}<li><a class="big sister mk" href="https://marketing.iviasolutions.in/" target="_blank" rel="noopener"><span class="t">Ads &amp; growth</span><sup>&#8599;</sup></a></li><li><a class="big sister tc" href="https://tech.iviasolutions.in/" target="_blank" rel="noopener"><span class="t">Apps, AI &amp; AR</span><sup>&#8599;</sup></a></li><li><a class="big sister gp" href="https://www.iviasolutions.in/" target="_blank" rel="noopener"><span class="t">IVIA group</span><sup>&#8599;</sup></a></li></ul>
 <div class="ov-foot"><span>${esc(CONFIG.email)}</span><a href="${waHref()}" target="_blank" rel="noopener">WhatsApp ↗</a><span>${esc(CONFIG.place)}</span></div></div>
 <div class="ov-svc"><small>Our services</small><div class="ov-grid">${SVCS.map(([h, t, d, ic]) => `<a href="${h}" class="${h === page ? 'on' : ''}"><span class="ico">${svg(ic)}</span><span><b>${t}</b><em>${d}</em></span></a>`).join('')}</div></div></div>
 <div id="mega" aria-hidden="true"><div class="mg-in"><div class="mg-grid">${SVCS.map(([h, t, d, ic]) => `<a class="mg-i" href="${h}"><span class="ico">${svg(ic)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}</div>
@@ -95,8 +95,8 @@ const foot = $('footer');
 if (foot) foot.innerHTML = `<div class="wrap">
 <div class="fcols"><div><a class="logo" href="./">${LOGO}</a>
 <p class="muted" style="margin-top:18px;max-width:36ch">100+ websites and apps built from scratch, AI and voice agents that work for you, WhatsApp bots that answer for you, and Google visibility that brings customers in.</p></div>
-<div><h4>Build</h4><a href="work">Our Work</a><a href="build">Websites & Apps</a><a href="build#stores">Shopify & WooCommerce</a><a href="build#scope">Hosting & Domain</a><a href="stack">Tech Stack</a></div>
-<div><h4>Automate & Grow</h4><a href="ai">AI Integrations</a><a href="voice">AI Voice Agents</a><a href="whatsapp">WhatsApp Bots</a><a href="analytics">Analytics & Tracking</a><a href="growth">Google Business & Ads</a><a href="https://marketing.iviasolutions.in/" target="_blank" rel="noopener">Marketing &#8599;</a><a href="https://tech.iviasolutions.in/" target="_blank" rel="noopener">Software &amp; AI &#8599;</a><a href="https://www.iviasolutions.in/" target="_blank" rel="noopener">IVIA group &#8599;</a></div>
+<div><h4>Build</h4><a href="work">Our Work</a><a href="build">Websites</a><a href="build#stores">Shopify & WooCommerce</a><a href="build#scope">Hosting & Domain</a><a href="build#stack">Tech Stack</a></div>
+<div><h4>Automate & Grow</h4><a href="ai">AI Integrations</a><a href="voice">AI Voice Agents</a><a href="whatsapp">WhatsApp Bots</a><a href="analytics">Analytics & Tracking</a><a href="growth">Google Business Profile</a><a href="https://marketing.iviasolutions.in/" target="_blank" rel="noopener">Marketing &#8599;</a><a href="https://tech.iviasolutions.in/" target="_blank" rel="noopener">Apps, AI &amp; AR &#8599;</a><a href="https://www.iviasolutions.in/" target="_blank" rel="noopener">IVIA group &#8599;</a></div>
 <div><h4>Talk to us</h4><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a><a href="${waHref()}" target="_blank" rel="noopener">WhatsApp ↗</a><a href="contact">Project form</a><a href="mailto:${esc(CONFIG.support)}">Support: ${esc(CONFIG.support)}</a><a href="blog">Blog</a></div></div>
 <div class="bigword" aria-hidden="true">${'ivia studio'.split('').map((c, i) => `<span${i > 4 ? ' class="grad"' : ''}>${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</div>
 <div class="fbot"><span>© ${new Date().getFullYear()} Ivia Studio · ${esc(CONFIG.place)}</span><span>A sister studio of ivia marketing.</span></div></div>`;
@@ -432,8 +432,8 @@ function initTunnel() {
     ['Build', 'layout', 'UX & interface', 'flows that convert'], ['AI', 'chat', 'AI assistant', 'answers from your content'],
     ['WhatsApp', 'send', 'WhatsApp bot', 'replies while you sleep'], ['Google', 'pin', 'Business Profile', 'climb the map pack'],
     ['Build', 'code', 'Frontend', 'fast on every phone'], ['AI', 'mic', 'Voice receptionist', 'picks up every call'],
-    ['Infra', 'server', 'Backend & APIs', 'Node, Python, Postgres'], ['Google', 'search', 'Google Ads', 'the top spot, today'],
-    ['WhatsApp', 'cal', 'Bookings', 'slots, reminders, sync'], ['Build', 'phone', 'iOS & Android', 'one codebase'],
+    ['Infra', 'server', 'Backend & APIs', 'Node, Python, Postgres'], ['Google', 'search', 'Location pages', 'for each area you serve'],
+    ['WhatsApp', 'cal', 'Bookings', 'slots, reminders, sync'], ['Build', 'layout', 'Landing pages', 'coded from scratch'],
     ['AI', 'target', 'Lead qualifier', 'straight into your CRM'], ['Infra', 'cloud', 'Hosting', 'fast, backed up, watched'],
     ['Google', 'star', 'Reviews engine', 'real reviews, faster'], ['Build', 'cart', 'E-commerce', 'UPI, cards, subscriptions'],
     ['WhatsApp', 'lang', 'Hinglish', 'talks like your customers'], ['Infra', 'globe', 'Domain & email', 'in your name'],
@@ -576,6 +576,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
   let h = a.getAttribute('href');
   if (page === 'home' && h.startsWith('./#')) h = h.slice(2); // same-page section link from the menu
+  else if (h.startsWith(page + '#')) h = h.slice(page.length); // e.g. build#stack while on /build: scroll, a hash change does not reload the page
   if (h.startsWith('#')) { let t = null; try { t = h.length > 1 ? $(h) : null; } catch (x) {} if (t) { e.preventDefault(); closeMenu(); setTimeout(() => scrollToEl(t), 300); } return; }
   if (!isInternal(a)) return;
   e.preventDefault();
